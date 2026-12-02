@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAGI-F Dashboard Venezuela | Informe Diario 1 Dic 2026</title>
+<title>SAGI-F Dashboard Venezuela | Informe Diario 2 Dic 2026</title>
 <style>
 :root { --bg:#0A121F; --gold:#E3AD4B; --text:#E8E8E8; --card:#121A2B; --border:#2A3548; }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -37,7 +37,7 @@ details p{margin:.4rem 0;font-size:.9rem}
 <body>
 <header>
   <h1>SAGI-F | Dashboard Venezuela</h1>
-  <div class="meta">Corte 06:30 AST · 1 Diciembre 2026 · Bilingüe ES/EN</div>
+  <div class="meta">Corte 06:30 AST · 2 Diciembre 2026 · Bilingüe ES/EN</div>
 </header>
 <nav class="tabs">
   <button class="tab active" onclick="show('resumen')">Resumen VE</button>
@@ -53,115 +53,117 @@ details p{margin:.4rem 0;font-size:.9rem}
   <div class="card">
     <h2>Resumen Ejecutivo Venezuela / Executive Summary</h2>
     <div class="kpi">
-      <div class="kpi-item"><div class="val">~$83.5</div><div class="lbl">WTI (1 Dic)</div></div>
-      <div class="kpi-item"><div class="val">~$90-92</div><div class="lbl">Brent (1 Dic)</div></div>
-      <div class="kpi-item"><div class="val">930.00</div><div class="lbl">BCV USD/VES</div></div>
-      <div class="kpi-item"><div class="val">~1.060-1.070</div><div class="lbl">Paralelo USD</div></div>
-      <div class="kpi-item"><div class="val">14-15%</div><div class="lbl">Spread FX</div></div>
-      <div class="kpi-item"><div class="val">~1.16M bpd</div><div class="lbl">Prod. Oil (Oct)</div></div>
+      <div class="kpi-item"><div class="val">~$87</div><div class="lbl">WTI (2 Dic)</div></div>
+      <div class="kpi-item"><div class="val">~$95.9</div><div class="lbl">Brent (2 Dic)</div></div>
+      <div class="kpi-item"><div class="val">932.09</div><div class="lbl">BCV USD/VES</div></div>
+      <div class="kpi-item"><div class="val">~1.065-1.099</div><div class="lbl">Paralelo USD</div></div>
+      <div class="kpi-item"><div class="val">14-18%</div><div class="lbl">Spread FX</div></div>
+      <div class="kpi-item"><div class="val">1.22M bpd</div><div class="lbl">Prod. Oil (Oct)</div></div>
     </div>
-    <p><strong>ES:</strong> Oil rebotando el martes por disrupciones Ormuz (minas, ataques Houthi): WTI ~$83.5 (+1-2%), Brent ~$90-92. BCV oficial 930.00 Bs/$ (1 Dic, +0.16%). Paralelo Binance P2P ~1.060-1.070 (spread 14-15%). Producción oil Oct ~1.16 Mbd (OPEC secondary ~1.158M, oficial 1.224M), recuperación Orinoco continua; meta PDVSA 1.5M end-2027. Plan Venezuela Renace proyecta inflación alta 2026 (~458% avg) desacelerando. OFAC GLs (post-transición Maduro) permiten operaciones selectivas energy majors. Deuda ~$237.5B.</p>
-    <p><strong>EN:</strong> Oil rebounding Tuesday on Hormuz disruptions (mines, Houthi attacks): WTI ~$83.5 (+1-2%), Brent ~$90-92. BCV official 930.00 VES/USD (1 Dec, +0.16%). Parallel Binance P2P ~1,060-1,070 (spread 14-15%). Oil production Oct ~1.16 Mbd (OPEC secondary ~1.158M, official 1.224M), Orinoco recovery ongoing; PDVSA target 1.5M end-2027. Venezuela Renace plan projects high 2026 inflation (~458% avg) easing. OFAC GLs (post-Maduro transition) allow selective energy operations by majors. Debt ~$237.5B.</p>
+    <p><strong>ES:</strong> Oil se estabiliza cerca de $87 WTI / $96 Brent tras rebotes por tensiones en Ormuz. BCV oficial 932.09 Bs/$ (2 Dic, +0.22%). Paralelo Binance P2P ~1.065-1.099 (spread 14-18%). Producción oil Oct 1.224 Mbd (oficial OPEC), exports Nov 969k bpd (mínimo 9 meses). Inflación Nov 3.7% (acum 258.2%, YoY 306.8%). Licencia BP gas en Deltana Oeste. Plan Venezuela Renace: crecimiento 5% 2026 / 6.3% avg a 2036, deuda ~$237.5B. OFAC GLs permiten operaciones selectivas energy majors post-transición.</p>
+    <p><strong>EN:</strong> Oil stabilizes near $87 WTI / $96 Brent after rebounds on Hormuz tensions. BCV official 932.09 VES/USD (2 Dec, +0.22%). Parallel Binance P2P ~1,065-1,099 (spread 14-18%). Oil production Oct 1.224 Mbd (official OPEC), Nov exports 969k bpd (9-month low). Inflation Nov 3.7% (accum 258.2%, YoY 306.8%). BP gas license in Deltana West. Venezuela Renace plan: 5% growth 2026 / 6.3% avg to 2036, debt ~$237.5B. OFAC GLs enable selective energy operations by majors post-transition.</p>
   </div>
 </div>
 <div id="petroleo" class="section">
   <div class="card">
     <h2>1. Petróleo (WTI/Brent + Licencias OFAC)</h2>
-    <h3>Precios Spot / Futures (1 Dic 2026)</h3>
+    <h3>Precios Spot / Futures (2 Dic 2026)</h3>
     <table>
       <tr><th>Benchmark</th><th>Precio USD/bbl</th><th>Variación</th><th>Notas</th></tr>
-      <tr><td>WTI</td><td>$83.24 - $84.13</td><td class="positive">+1-2%</td><td>Disrupciones Ormuz</td></tr>
-      <tr><td>Brent</td><td>$89 - $92.21</td><td class="positive">+1-2%</td><td>Spread Brent-WTI ~$5-8</td></tr>
+      <tr><td>WTI</td><td>$86.4 - $87.7</td><td class="positive">+1-5% reciente</td><td>Tensiones Ormuz</td></tr>
+      <tr><td>Brent</td><td>$95.8 - $95.9</td><td class="positive">+1.2%</td><td>Spread Brent-WTI ~$8</td></tr>
     </table>
-    <p>Rebote tras caída mensual ~20% en noviembre. Ataques/minas en Estrecho de Ormuz y Houthi en infraestructura saudí elevan prima geopolítica, contrarrestando expectativas de surplus.</p>
+    <p>Precios se estabilizan tras fuertes ganancias por ataques a tanqueros en Estrecho de Ormuz (minas reportadas por Irán). Exports VE Nov cayeron 10% a 969k bpd (mínimo desde Feb), con Chevron récord 325k, traders (Vitol/Trafigura) down. Producción Oct 1.22M bpd. Merey descuento ~$12-20 vs Brent.</p>
     <h3>Licencias OFAC</h3>
-    <p>GLs activas (ej. GL 46B/E, 48A, 50A, 52) autorizan transacciones oil/gas selectivas, venta diluentes, operaciones entidades listadas (Chevron, BP, Eni, Shell, Repsol). Post-captura Maduro (ene 2026), relajación parcial para facilitar exports y inversión. Pagos a Foreign Government Deposit Funds. Excluye China/Rusia/Irán. GL 5AA diferida a 18 Dic para bonos PDVSA 2020. Venezuela oil exento de cuotas OPEC+ (decisión cuotas 2027 en junio).</p>
+    <p>~20 GLs activas (GL 46A/B, 47, 48, 49, 50, 50A, 52 etc.). Autorizan operaciones oil/gas, diluentes, servicios, negociación contratos contingentes y operadores listados (Chevron, BP, Eni, Repsol, Shell). Post-captura Maduro (ene 2026), reopening controlada. Pagos a cuentas US Treasury. Exclusiones China/Rusia. Nueva licencia VE a BP para gas en Plataforma Deltana Oeste (2.900 km²). GL 5AA diferida.</p>
   </div>
 </div>
 <div id="tc" class="section">
   <div class="card">
     <h2>2. Tipo de Cambio BCV y Paralelo</h2>
     <div class="kpi">
-      <div class="kpi-item"><div class="val">930.00</div><div class="lbl">BCV Oficial</div></div>
-      <div class="kpi-item"><div class="val">~1.065</div><div class="lbl">Paralelo P2P</div></div>
-      <div class="kpi-item"><div class="val">~14.5%</div><div class="lbl">Spread</div></div>
+      <div class="kpi-item"><div class="val">932.09</div><div class="lbl">BCV Oficial</div></div>
+      <div class="kpi-item"><div class="val">~1.065-1.099</div><div class="lbl">Paralelo P2P</div></div>
+      <div class="kpi-item"><div class="val">~14-18%</div><div class="lbl">Spread</div></div>
     </div>
     <h3>Historial 7 días BCV USD/VES</h3>
     <table>
       <tr><th>Fecha</th><th>Tasa</th><th>Var %</th></tr>
+      <tr><td>2 Dic</td><td>932.09</td><td class="positive">+0.22%</td></tr>
       <tr><td>1 Dic</td><td>930.00</td><td class="positive">+0.16%</td></tr>
       <tr><td>30 Nov</td><td>928.55</td><td class="positive">+0.24%</td></tr>
       <tr><td>27 Nov</td><td>926.36</td><td class="positive">+0.22%</td></tr>
       <tr><td>26 Nov</td><td>924.35</td><td class="positive">+0.19%</td></tr>
       <tr><td>25 Nov</td><td>922.56</td><td class="positive">+0.30%</td></tr>
-      <tr><td>24 Nov</td><td>919.82</td><td class="positive">+0.11%</td></tr>
     </table>
-    <p>Paralelo (Binance P2P USDT): ~1.059 - 1.070 (1 Dic, fuentes DolarBeta/ElCambioVE ~1.059-1.086). Spread 13-15%. Descuento al cobrar divisas ~12-14%. BCV en leve alza gradual; paralelo más volátil a la baja reciente.</p>
+    <p>Paralelo (Binance P2P USDT): ~1.065-1.099 (fuentes DolarBeta ~1.065, ElCambioVE ~1.099). Spread 14-18%. Euro BCV 1.012.29. BCV en alza gradual continua; paralelo volátil. Descuento al cobrar divisas ~12-15%.</p>
   </div>
 </div>
 <div id="noticias" class="section">
   <div class="card">
     <h2>3. Noticias Globales Clave</h2>
     <ul>
-      <li>Oil sube >$1 por ataques/minas en Ormuz y Houthi en Arabia Saudita; contrarresta preocupaciones surplus post-recuperación exports ME.</li>
-      <li>OPEC+ decisión cuotas 2027 para junio; Venezuela exenta (como Irán/Libia). Posible salida Iraq debatida.</li>
-      <li>EU programa decisión sanciones Venezuela 14 Dic (post-voto España). Plan Venezuela Renace: crecimiento 6.3% anual a 2036, inflación 458% 2026 bajando a 24% post-2031, deuda $237.5B.</li>
-      <li>Producción VE ~1.16M bpd Oct; Orinoco >500k bpd recuperando. PDVSA firma contratos (84-105 proyectados 2026); meta 1.5M end-2027, 2.9M 2036.</li>
-      <li>Tensiones US-Irán post-Maduro; protestas Irán. Licencias OFAC facilitan majors en VE.</li>
+      <li>Oil se mantiene cerca $95 Brent por tensiones Ormuz (ataques tanqueros, minas). UAE exports down en Nov.</li>
+      <li>Venezuela otorga licencia gas a BP en Plataforma Deltana Oeste (2.900 km² exploración). Firma con Delcy Rodríguez y Paula Henao.</li>
+      <li>Exports oil VE Nov 969k bpd (-10%, mínimo 9 meses). US estable ~454k, India up a 320k, Europa down 80% a 46k. Chevron récord 325k.</li>
+      <li>Plan Venezuela Renace: PIB +5% 2026, avg 6.3% a 2036; producción oil a 2.9M bpd 2036; deuda $237.5B a reestructurar. Inflación anual proyectada alta 2026.</li>
+      <li>Inflación Nov 3.7% (menor en 26 meses), acum 258.2%, interanual 306.8%. Producción oil Oct 1.224M bpd.</li>
+      <li>Brasil-VE reanudan talks comerciales y deuda bilateral. Hegseth visita Caracas por cooperación militar.</li>
     </ul>
     <h2>4. Gacetas Oficiales</h2>
-    <p>Recientes visibles: Extraordinaria #7090 (2 Nov) y otras (43425, 43438, 43446). Reglamento Ley Autismo (Decreto 5.458, G.O. Extra 7089). Designaciones ministeriales, comités SENIAT/SABILVEN, etc. No cambios directos recientes en FX o hidrocarburos en sumarios disponibles. Consultar imprentanacional.gob.ve para full text.</p>
+    <p>Recientes: Designaciones y resoluciones en G.O. (ej. 43437 ago, 43316 feb). No cambios directos recientes en FX o hidrocarburos en sumarios disponibles. Nueva licencia gas BP no publicada aún en G.O. visible. Consultar imprentanacional.gob.ve / gacetaoficial.gob.ve para full text.</p>
   </div>
 </div>
 <div id="cripto" class="section">
   <div class="card">
-    <h2>6. Top 32 Criptomonedas por Nicho (1 Dic 2026)</h2>
+    <h2>6. Top 32 Criptomonedas por Nicho (2 Dic 2026)</h2>
+    <p>Total market ~$2.08-2.11T. BTC dominance ~57-58%. BTC ~$59.7-60.1k.</p>
     <h3>Layer 1 / Store of Value</h3>
     <table>
       <tr><th>#</th><th>Coin</th><th>Market Cap</th><th>Precio</th><th>Nicho</th></tr>
-      <tr><td>1</td><td>Bitcoin (BTC)</td><td>$1.23T</td><td>~$61,000</td><td>SoV / L1</td></tr>
-      <tr><td>2</td><td>Ethereum (ETH)</td><td>$208B</td><td>~$1,703</td><td>Smart Contracts / L1</td></tr>
-      <tr><td>4</td><td>BNB</td><td>$74B</td><td>~$564</td><td>L1 / Exchange</td></tr>
-      <tr><td>7</td><td>Solana (SOL)</td><td>$43.5B</td><td>~$73.5</td><td>L1 High Perf</td></tr>
-      <tr><td>9</td><td>TRON (TRX)</td><td>$27.6B</td><td>~$0.29</td><td>L1</td></tr>
-      <tr><td>10</td><td>Hyperliquid (HYPE)</td><td>$16.5B</td><td>~$69.5</td><td>L1 / Perps</td></tr>
+      <tr><td>1</td><td>Bitcoin (BTC)</td><td>$1.20T</td><td>~$59,700-60,100</td><td>SoV / L1</td></tr>
+      <tr><td>2</td><td>Ethereum (ETH)</td><td>$204B</td><td>~$1,670</td><td>Smart Contracts / L1</td></tr>
+      <tr><td>4</td><td>BNB</td><td>$74B</td><td>~$565</td><td>L1 / Exchange</td></tr>
+      <tr><td>7</td><td>Solana (SOL)</td><td>$43B</td><td>~$72.5</td><td>L1 High Perf</td></tr>
+      <tr><td>8</td><td>TRON (TRX)</td><td>$27.8B</td><td>~$0.29</td><td>L1</td></tr>
+      <tr><td>10</td><td>Hyperliquid (HYPE)</td><td>$16B</td><td>~$66</td><td>L1 / Perps</td></tr>
     </table>
     <h3>Stablecoins</h3>
     <table>
       <tr><th>#</th><th>Coin</th><th>Market Cap</th><th>Precio</th></tr>
-      <tr><td>3</td><td>Tether (USDT)</td><td>$173.2B</td><td>$0.999</td></tr>
-      <tr><td>5</td><td>USDC</td><td>$69.2B</td><td>$1.00</td></tr>
-      <tr><td>17</td><td>USDS</td><td>$6.3B</td><td>$1.00</td></tr>
-      <tr><td>19</td><td>Ethena USDe</td><td>$4.9B</td><td>$1.00</td></tr>
+      <tr><td>3</td><td>Tether (USDT)</td><td>$173B</td><td>$0.999</td></tr>
+      <tr><td>5</td><td>USDC</td><td>$69B</td><td>$1.00</td></tr>
+      <tr><td>16</td><td>USDS</td><td>$7B</td><td>$1.00</td></tr>
+      <tr><td>19</td><td>Ethena USDe</td><td>$4.8B</td><td>$1.00</td></tr>
     </table>
-    <h3>Otros (DeFi, Utility, Privacy, Meme)</h3>
-    <p>XRP (~$60.8B, utility), ZEC (~$14.3B, privacy), DOGE (~$9.3B, meme), LINK (~$7.2B, oracle/DeFi), ADA (~$5.7B, L1), XMR (~$7.3B, privacy), NEAR, AVAX, SUI, etc. Total market ~$2.09T. BTC dominance ~58.7%. Fear & Greed neutral/extreme fear según fuentes. Top 32 cubre L1, Stable, DeFi (UNI), Privacy (ZEC/XMR), Meme (DOGE/SHIB), RWA/otros.</p>
+    <h3>Otros (DeFi, Utility, Privacy, Meme, RWA)</h3>
+    <p>XRP (~$60B, utility), ZEC (~$13.6B, privacy), DOGE (~$9.3B, meme), LINK (~$6.8B, oracle/DeFi), ADA (~$5.5B, L1), XMR (~$7.2B, privacy), NEAR, AVAX, SUI, HBAR, SHIB, TAO (AI), etc. Nichos: L1 dominante, Stablecoins ~$240B+, DeFi (HYPE/UNI), Privacy (ZEC/XMR), Meme (DOGE/SHIB), RWA (LINK, FIGR_HELOC). Top 32 cubre principales por market cap y nichos.</p>
   </div>
 </div>
 <div id="sp66" class="section">
   <div class="card">
-    <h2>7. SP-66 Empresas Globales + RATIOS (selección energy/finance/tech, 1 Dic 2026)</h2>
+    <h2>7. SP-66 Empresas Globales + RATIOS (selección energy/finance/tech, 2 Dic 2026)</h2>
     <p>Selección representativa de empresas globales relevantes (Energy majors prioritarios para contexto VE). Ratios trailing approx. de fuentes públicas; N/D si no disponible en corte.</p>
     <table>
       <tr><th>Empresa</th><th>Ticker</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Div Yield</th></tr>
-      <tr><td>Exxon Mobil</td><td>XOM</td><td>~$659B</td><td>~15.5%</td><td>16.5</td><td>~10.5%</td><td>~2.6%</td></tr>
-      <tr><td>Chevron</td><td>CVX</td><td>~$414B</td><td>~14%</td><td>15.6</td><td>~11.9%</td><td>~3.4%</td></tr>
-      <tr><td>Shell</td><td>SHEL</td><td>~$270B</td><td>~17%</td><td>9.1</td><td>~10-18%</td><td>~3.2%</td></tr>
-      <tr><td>TotalEnergies</td><td>TTE</td><td>~$189B</td><td>~18%</td><td>8.6</td><td>~10.5%</td><td>N/D</td></tr>
-      <tr><td>ConocoPhillips</td><td>COP</td><td>~$164B</td><td>N/D</td><td>~14.5</td><td>N/D</td><td>N/D</td></tr>
-      <tr><td>Apple</td><td>AAPL</td><td>~$5.2T</td><td>N/D</td><td>~40</td><td>N/D</td><td>~0.3%</td></tr>
-      <tr><td>Microsoft</td><td>MSFT</td><td>~$3.7T</td><td>N/D</td><td>~26</td><td>N/D</td><td>~0.75%</td></tr>
-      <tr><td>NVIDIA</td><td>NVDA</td><td>~$3.6T</td><td>N/D</td><td>~16</td><td>N/D</td><td>~0.35%</td></tr>
-      <tr><td>JPMorgan</td><td>JPM</td><td>~$860B</td><td>N/D</td><td>~13.5</td><td>N/D</td><td>~1.9%</td></tr>
+      <tr><td>Exxon Mobil</td><td>XOM</td><td>~$659B</td><td>~15%</td><td>16.5</td><td>~10%</td><td>~2.6%</td></tr>
+      <tr><td>Chevron</td><td>CVX</td><td>~$417B</td><td>~14%</td><td>15.5</td><td>~12%</td><td>~3.3%</td></tr>
+      <tr><td>Shell</td><td>SHEL</td><td>~$270B</td><td>~17%</td><td>~9</td><td>~10-18%</td><td>~3.2%</td></tr>
+      <tr><td>BP</td><td>BP</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td></tr>
+      <tr><td>Apple</td><td>AAPL</td><td>$5.14T</td><td>N/D</td><td>~39</td><td>N/D</td><td>~0.3%</td></tr>
+      <tr><td>Microsoft</td><td>MSFT</td><td>$3.62T</td><td>N/D</td><td>~25</td><td>N/D</td><td>~0.75%</td></tr>
+      <tr><td>NVIDIA</td><td>NVDA</td><td>$3.68T</td><td>N/D</td><td>~19</td><td>N/D</td><td>~0.3%</td></tr>
+      <tr><td>JPMorgan</td><td>JPM</td><td>~$856B</td><td>N/D</td><td>~13.5</td><td>N/D</td><td>~2.0%</td></tr>
+      <tr><td>Alphabet</td><td>GOOGL</td><td>$3.63T</td><td>N/D</td><td>~15.5</td><td>N/D</td><td>N/D</td></tr>
     </table>
-    <p>SP-66 incluye adicionales en energy (BP, Repsol, Eni), finance, commodities, tech. Datos aproximados; verificar primarias para trading. Energy sector median P/E ~11, net margin ~10%.</p>
+    <p>SP-66 incluye adicionales en energy (TotalEnergies, Conoco, Repsol, Eni), finance, commodities, tech. Datos aproximados de corte Dec 2026; verificar primarias para trading. Energy sector P/E mediano ~11-16, net margin ~10%.</p>
   </div>
 </div>
 <div id="impl" class="section">
   <div class="card">
     <h2>8. Implicaciones SAGI-F</h2>
-    <p><strong>ES:</strong> Rebote oil por Ormuz apoya ingresos fiscales VE a corto plazo, pero volatilidad alta. Recuperación producción (~1.16M bpd) y contratos PDVSA positivos bajo GLs OFAC, pero meta 2.9M 2036 requiere $160B inversión. Spread FX 14-15% persistente señala escasez divisas y riesgo devaluación gradual BCV. Deuda $237.5B (alta % PIB) y Plan Renace (inflación alta 2026) demandan reestructuración y disciplina fiscal. Oportunidad reconstrucción energy si majors invierten; monitorear EU sanciones 14 Dic, OPEC+ junio, y tensiones Irán. Stablecoins clave para FX paralelo.</p>
-    <p><strong>EN:</strong> Oil rebound on Hormuz supports VE fiscal revenues short-term, but high volatility. Production recovery (~1.16M bpd) and PDVSA contracts positive under OFAC GLs, but 2.9M 2036 target needs $160B investment. Persistent FX spread 14-15% signals FX scarcity and gradual devaluation risk. $237.5B debt (high % GDP) and Renace plan (high 2026 inflation) demand restructuring and fiscal discipline. Opportunity for energy reconstruction if majors invest; monitor EU sanctions 14 Dec, OPEC+ June, and Iran tensions. Stablecoins key for parallel FX.</p>
+    <p><strong>ES:</strong> Estabilización oil cerca $96 Brent apoya ingresos fiscales VE corto plazo, pero exports Nov down 10% y descuentos Merey presionan. Recuperación producción (1.22M) y nueva licencia BP gas positivos bajo GLs OFAC, pero meta 2.9M 2036 requiere inversión masiva. Spread FX 14-18% persistente señala escasez divisas y riesgo devaluación gradual BCV. Inflación mensual baja (3.7%) pero acumulada 258% y YoY 307% demandan disciplina. Deuda $237.5B y Plan Renace requieren reestructuración exitosa. Oportunidad reconstrucción energy si majors invierten; monitorear tensiones Ormuz, OPEC+, y ejecución plan. Stablecoins clave para FX paralelo.</p>
+    <p><strong>EN:</strong> Oil stabilization near $96 Brent supports VE fiscal revenues short-term, but Nov exports down 10% and Merey discounts pressure. Production recovery (1.22M) and new BP gas license positive under OFAC GLs, but 2.9M 2036 target needs massive investment. Persistent FX spread 14-18% signals FX scarcity and gradual devaluation risk. Monthly inflation low (3.7%) but accumulated 258% and YoY 307% demand discipline. $237.5B debt and Renace plan require successful restructuring. Opportunity for energy reconstruction if majors invest; monitor Hormuz tensions, OPEC+, and plan execution. Stablecoins key for parallel FX.</p>
   </div>
 </div>
 <div id="glosario" class="section">
@@ -184,8 +186,8 @@ details p{margin:.4rem 0;font-size:.9rem}
   </div>
 </div>
 <footer class="footer">
-  <strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 1 Diciembre 2026 AST</strong><br>
-  Datos de fuentes públicas (OPEC, BCV, CoinGecko, Reuters, VeneEconomist, etc.). Verificar con primarias. No es asesoría financiera.
+  <strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 2 Diciembre 2026 AST</strong><br>
+  Datos de fuentes públicas (OPEC, BCV, CoinGecko, Reuters, VeneEconomist, Finanzas Digital, etc.). Verificar con primarias. No es asesoría financiera.
 </footer>
 <script>
 function show(id){

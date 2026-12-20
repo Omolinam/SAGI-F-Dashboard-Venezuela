@@ -1,1 +1,203 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAGI-F Dashboard Venezuela | Informe Diario 20 Dic 2026</title>
+<style>
+:root { --bg:#0A121F; --gold:#E3AD4B; --text:#E8E8E8; --card:#121A2B; --border:#2A3548; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:#081018;padding:1.2rem 1.5rem;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{color:var(--gold);font-size:1.6rem}
+header .meta{font-size:.85rem;opacity:.8}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 1.5rem;background:#0D1626;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.tab{background:transparent;color:var(--text);border:1px solid var(--border);padding:.45rem .9rem;border-radius:6px;cursor:pointer;font-size:.85rem}
+.tab.active{background:var(--gold);color:#0A121F;font-weight:600;border-color:var(--gold)}
+.section{display:none;padding:1.5rem;max-width:1400px;margin:0 auto}
+.section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:1.2rem}
+.card h2{color:var(--gold);margin-bottom:.6rem;font-size:1.25rem}
+.card h3{color:var(--gold);margin:1rem 0 .4rem;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0}
+th,td{border:1px solid var(--border);padding:.45rem .6rem;text-align:left}
+th{background:#1A2438;color:var(--gold)}
+.positive{color:#4ADE80} .negative{color:#F87171}
+.spread{font-weight:600;color:var(--gold)}
+details{background:#0F1828;border:1px solid var(--border);border-radius:6px;margin:.4rem 0;padding:.4rem .8rem}
+summary{cursor:pointer;font-weight:600;color:var(--gold)}
+details p{margin:.4rem 0;font-size:.9rem}
+.footer{text-align:center;padding:1.5rem;font-size:.8rem;opacity:.7;border-top:1px solid var(--border);margin-top:2rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:.8rem 0}
+.kpi-item{background:#0F1828;padding:.8rem;border-radius:8px;text-align:center}
+.kpi-item .val{font-size:1.4rem;color:var(--gold);font-weight:700}
+.kpi-item .lbl{font-size:.75rem;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>SAGI-F | Dashboard Venezuela</h1>
+  <div class="meta">Corte 06:30 AST · 20 Diciembre 2026 · Bilingüe ES/EN</div>
+</header>
+<nav class="tabs">
+  <button class="tab active" onclick="show('resumen')">Resumen VE</button>
+  <button class="tab" onclick="show('petroleo')">Petróleo</button>
+  <button class="tab" onclick="show('tc')">Tipo de Cambio</button>
+  <button class="tab" onclick="show('noticias')">Noticias</button>
+  <button class="tab" onclick="show('cripto')">Top 32 Cripto</button>
+  <button class="tab" onclick="show('sp66')">SP-66 Empresas</button>
+  <button class="tab" onclick="show('impl')">Implicaciones</button>
+  <button class="tab" onclick="show('glosario')">Glosario</button>
+</nav>
+<div id="resumen" class="section active">
+  <div class="card">
+    <h2>Resumen Ejecutivo Venezuela / Executive Summary</h2>
+    <div class="kpi">
+      <div class="kpi-item"><div class="val">$80.7–81.25</div><div class="lbl">WTI</div></div>
+      <div class="kpi-item"><div class="val">$87.8–90.02</div><div class="lbl">Brent</div></div>
+      <div class="kpi-item"><div class="val">940.77–947.40</div><div class="lbl">BCV USD/VES</div></div>
+      <div class="kpi-item"><div class="val">~1.095–1.111</div><div class="lbl">Paralelo USD</div></div>
+      <div class="kpi-item"><div class="val">~15–17%</div><div class="lbl">Spread FX</div></div>
+      <div class="kpi-item"><div class="val">~1.2–1.3M bpd</div><div class="lbl">Prod. Oil</div></div>
+    </div>
+    <p><strong>ES:</strong> Oil se mantiene elevado (WTI ~$80.7–81.25 / Brent ~$87.8–$90.02). BCV oficial ~940.77–947.40 Bs/$. Paralelo P2P/USDT ~1.095–1.111 (spread ~15–17%). Producción oil ~1.2–1.3M bpd (meta 1.3–1.4M; PDVSA reporta ~1.288M, cerca del 99% de meta). Inflación YoY Nov ~307% (mensual 3.7%). Licencias OFAC activas con condiciones (pagos a Deposit Funds, exclusiones). Producción multi-year high; deals internacionales y control US de ingresos oil continúan. Maduro en proceso judicial NY. Indultos y asueto judicial navideño.</p>
+    <p><strong>EN:</strong> Oil remains elevated (WTI ~$80.7–81.25 / Brent ~$87.8–$90.02). BCV official ~940.77–947.40 VES/USD. Parallel P2P/USDT ~1,095–1,111 (spread ~15–17%). Oil production ~1.2–1.3M bpd (1.3–1.4M target; PDVSA reports ~1.288M, ~99% of goal). Nov YoY inflation ~307% (monthly 3.7%). OFAC licenses active with conditions (payments to Deposit Funds, exclusions). Production at multi-year high; international deals and US control of oil revenues continue. Maduro in NY judicial process. Recent pardons and judicial holiday.</p>
+  </div>
+</div>
+<div id="petroleo" class="section">
+  <div class="card">
+    <h2>1. Petróleo (WTI/Brent + Licencias OFAC)</h2>
+    <h3>Precios Spot / Futures (corte ~06:30 AST 20 Dic 2026)</h3>
+    <table>
+      <tr><th>Benchmark</th><th>Precio USD/bbl</th><th>Variación 24h</th><th>Notas</th></tr>
+      <tr><td>WTI</td><td>$80.69–81.25</td><td class="negative">-0.27% a -0.32%</td><td>Ligera corrección; soporte por tensiones suministro</td></tr>
+      <tr><td>Brent</td><td>$87.80 – $90.02</td><td class="positive">+0.1% a +0.4%</td><td>Niveles elevados; riesgo geopolítico persiste</td></tr>
+    </table>
+    <p>Producción Venezuela ~1.2–1.3M bpd (PDVSA: 1.288M el 10 Dic, ~99% de meta 1.3M; claim de 1.303M). Meta 1.4M optimista por bottlenecks infraestructura, diluyente y power. Chevron ~300k bpd, NABEP ~250k. Exports bajo GLs; US principal comprador. Ingresos oil a Foreign Government Deposit Funds (EO 14373). 87+ acuerdos internacionales.</p>
+    <h3>Licencias OFAC (status Dic 2026)</h3>
+    <p>GLs activas: GL 46E (trade oil for established US entities), GL 50C/52C (ops Chevron, BP, Eni, Repsol, Shell), pagos a Deposit Funds (except local taxes). Exclusiones Russia/Iran/China/Cuba. Condiciones jurisdiccionales (US/UK/France/Singapore). Reapertura condicional post-Maduro (ene 2026). Actualizaciones recientes SDN y GLs (Dic 10).</p>
+  </div>
+</div>
+<div id="tc" class="section">
+  <div class="card">
+    <h2>2. Tipo de Cambio BCV y Paralelo</h2>
+    <div class="kpi">
+      <div class="kpi-item"><div class="val">940.77–947.40</div><div class="lbl">BCV Oficial</div></div>
+      <div class="kpi-item"><div class="val">~1.095–1.111</div><div class="lbl">Paralelo P2P / USDT</div></div>
+      <div class="kpi-item"><div class="val">~15–17%</div><div class="lbl">Spread</div></div>
+    </div>
+    <h3>Historial 7 días BCV USD/VES</h3>
+    <table>
+      <tr><th>Fecha</th><th>Tasa</th><th>Var. Diaria</th></tr>
+      <tr><td>14 Dic</td><td>~939.56</td><td>+0.02%</td></tr>
+      <tr><td>15 Dic</td><td>~939.56</td><td>0.00%</td></tr>
+      <tr><td>16 Dic</td><td>~939.76</td><td>+0.02%</td></tr>
+      <tr><td>17 Dic</td><td>~939.92</td><td>+0.02%</td></tr>
+      <tr><td>18 Dic</td><td>940.77</td><td>+0.09%</td></tr>
+      <tr><td>19–20 Dic</td><td>940.77</td><td>0.00%</td></tr>
+      <tr><td>21 Dic (próximo)</td><td>947.40</td><td>+0.70%</td></tr>
+    </table>
+    <h3>Paralelo Binance P2P / USDT</h3>
+    <p>Actual ~1.095–1.111 (Binance/OKX/Bitget P2P, mañana 20 Dic). Euro BCV ~1.006–1.011. Spread ~15–17%. BCV devaluación gradual controlada. Stablecoins (USDT) dominan liquidez paralela. Oferta dólares via oil sales creciente bajo control US.</p>
+  </div>
+</div>
+<div id="noticias" class="section">
+  <div class="card">
+    <h2>3. Noticias Globales Clave</h2>
+    <ul>
+      <li>Oil: Brent/WTI mantienen niveles elevados; tensiones West Asia/Hormuz y geopolitics supporting prices.</li>
+      <li>Venezuela: Producción oil multi-year high (~1.2–1.3M bpd, PDVSA 1.288M). Deals internacionales (Chevron, Reliance, etc.). US controla ingresos oil. Maduro en corte NY. Indultos. Presupuesto 2027. Asueto judicial 21 Dic–6 Ene.</li>
+      <li>Política: Interim Delcy Rodríguez; talks oposición; EU sanciones. Inflación mensual baja pero YoY ~307%.</li>
+      <li>Otros: CEPAL crecimiento LATAM; riesgos geopolíticos globales (Cuba, etc.). ICC arrest warrants.</li>
+    </ul>
+    <h2>4. Gacetas Oficiales</h2>
+    <p>Recientes: Gaceta Oficial Extraordinaria N° 7.096 (Comisión Especial Activos Estratégicos, Decreto 5.462). Gaceta 43.508 (presupuesto 2027, designaciones Ministerio Público). Asueto navideño tribunales Caracas 21 Dic–6 Ene. Consultar imprentanacional.gob.ve / tugacetaoficial.com. No hay gacetas mayores reportadas para 20 Dic.</p>
+  </div>
+</div>
+<div id="cripto" class="section">
+  <div class="card">
+    <h2>6. Top 32 Criptomonedas por Nicho (20 Dic 2026)</h2>
+    <p>Total market ~$1.71–1.76T. BTC dominance ~53%. BTC ~$46,400–$46,500. Mercado en corrección.</p>
+    <h3>Layer 1 / Store of Value</h3>
+    <table>
+      <tr><th>#</th><th>Coin</th><th>Market Cap</th><th>Precio</th><th>Nicho</th></tr>
+      <tr><td>1</td><td>Bitcoin (BTC)</td><td>~$933–935B</td><td>~$46,400–46,500</td><td>SoV / L1</td></tr>
+      <tr><td>2</td><td>Ethereum (ETH)</td><td>~$189–190B</td><td>~$1,549–1,550</td><td>Smart Contracts / L1</td></tr>
+      <tr><td>5</td><td>BNB</td><td>~$59B</td><td>~$450–452</td><td>L1 / Exchange</td></tr>
+      <tr><td>7</td><td>Solana (SOL)</td><td>~$35.5B</td><td>~$59.6–59.7</td><td>L1 High Perf</td></tr>
+      <tr><td>9</td><td>TRON (TRX)</td><td>~$27B</td><td>~$0.282</td><td>L1</td></tr>
+      <tr><td>10</td><td>Hyperliquid (HYPE)</td><td>~$15.5–16.6B</td><td>~$66</td><td>L1 / Perps</td></tr>
+    </table>
+    <h3>Stablecoins</h3>
+    <table>
+      <tr><th>#</th><th>Coin</th><th>Market Cap</th><th>Precio</th></tr>
+      <tr><td>3</td><td>Tether (USDT)</td><td>~$170B</td><td>~$1.00</td></tr>
+      <tr><td>4</td><td>USDC</td><td>~$69B</td><td>~$1.00</td></tr>
+    </table>
+    <h3>DeFi / Otros (muestra nichos Top 32)</h3>
+    <p>XRP (~$50B), DOGE, ADA, LINK, ZEC (privacy), HYPE (DeFi/Perps), FIGR_HELOC. Nichos: L1 dominante, Stablecoins ~$240B, Privacy, DeFi, Perps, Utility. Mercado en corrección (-1% 24h).</p>
+  </div>
+</div>
+<div id="sp66" class="section">
+  <div class="card">
+    <h2>7. SP-66 Empresas Globales + RATIOS (selección top + energy con exposición VE, 20 Dic 2026)</h2>
+    <p>Selección de top globales y majors energy con ops/JVs en Venezuela. Ratios aproximados trailing (fuentes públicas ~20 Dic); N/D si no disponible.</p>
+    <table>
+      <tr><th>Empresa</th><th>Ticker</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Div Yield</th></tr>
+      <tr><td>Apple</td><td>AAPL</td><td>~$4.91T</td><td>~118%</td><td>~37.6</td><td>~27%</td><td>~0.3%</td></tr>
+      <tr><td>Alphabet</td><td>GOOGL</td><td>~$3.45T</td><td>~35%</td><td>~14.7</td><td>~21%</td><td>~0.3%</td></tr>
+      <tr><td>NVIDIA</td><td>NVDA</td><td>~$3.41T</td><td>~85%</td><td>~15.2</td><td>~56%</td><td>~0.4%</td></tr>
+      <tr><td>Microsoft</td><td>MSFT</td><td>~$3.36T</td><td>~30%</td><td>~23.6</td><td>~40%</td><td>~0.8%</td></tr>
+      <tr><td>Amazon</td><td>AMZN</td><td>~$2.86T</td><td>~22%</td><td>~21.4</td><td>~10%</td><td>N/D</td></tr>
+      <tr><td>Meta</td><td>META</td><td>~$1.82T</td><td>~28%</td><td>~24.3</td><td>~15%</td><td>~0.3%</td></tr>
+      <tr><td>Chevron</td><td>CVX</td><td>~$387B</td><td>~14%</td><td>~15</td><td>~12%</td><td>~3.5%</td></tr>
+      <tr><td>Exxon Mobil</td><td>XOM</td><td>~$622B</td><td>~15%</td><td>~16</td><td>~10%</td><td>~2.7%</td></tr>
+      <tr><td>Shell</td><td>SHEL</td><td>~$260B</td><td>~17%</td><td>~9</td><td>~10%</td><td>~3.2%</td></tr>
+      <tr><td>BP</td><td>BP</td><td>~$108B</td><td>~13%</td><td>~10</td><td>~4%</td><td>~4.8%</td></tr>
+      <tr><td>TotalEnergies</td><td>TTE</td><td>~$179B</td><td>~18%</td><td>~9</td><td>~10%</td><td>~5%</td></tr>
+      <tr><td>Eni</td><td>E</td><td>~$77B</td><td>N/D</td><td>~12</td><td>~9%</td><td>~6%</td></tr>
+      <tr><td>Repsol</td><td>REP</td><td>~$34B</td><td>N/D</td><td>~8</td><td>N/D</td><td>~3.6%</td></tr>
+    </table>
+    <p>Chevron líder en producción VE; Eni/Repsol/Shell/BP con JVs bajo GLs. Ratios de fuentes públicas; verificar primarias. N/D = no disponible en corte. SP-66 representa selección accionable de top y energy-relevant.</p>
+  </div>
+</div>
+<div id="impl" class="section">
+  <div class="card">
+    <h2>8. Implicaciones SAGI-F</h2>
+    <p><strong>ES:</strong> Oil elevado por riesgos West Asia mejora ingresos corto plazo; producción ~1.2–1.3M bpd y GLs OFAC activas sustentan recuperación gradual (meta 1.3–1.4M optimista por bottlenecks). Spread FX ~15–17% refleja escasez divisas persistente pese a mayores ventas oil. Inflación mensual baja (3.7%) positiva, YoY ~307% exige disciplina crediticia. Deals internacionales señalan confianza, pero riesgos: infraestructura, control US ingresos, residual sanciones/Hormuz, debt overhang, y proceso político (Maduro corte, indultos). Stablecoins críticos para liquidez local.</p>
+    <p><strong>EN:</strong> Elevated oil on West Asia risks improves short-term revenues; ~1.2–1.3M bpd output and active OFAC GLs support gradual recovery (1.3–1.4M target optimistic due to bottlenecks). ~15–17% FX spread signals persistent scarcity despite higher oil sales. Low monthly inflation (3.7%) positive, high YoY (~307%) requires credit discipline. International deals signal confidence, but risks: infrastructure, US revenue control, residual sanctions/Hormuz, debt overhang, and political process (Maduro court, pardons). Stablecoins critical for local liquidity.</p>
+  </div>
+</div>
+<div id="glosario" class="section">
+  <div class="card">
+    <h2>9. Glosario de Términos</h2>
+    <details><summary>ROE (Return on Equity)</summary><p><strong>ES:</strong> Retorno sobre el Patrimonio: beneficio neto / patrimonio neto. Mide rentabilidad para accionistas.</p><p><strong>EN:</strong> Return on Equity: net income / shareholders' equity. Measures profitability for shareholders.</p></details>
+    <details><summary>P/E (Price-to-Earnings)</summary><p><strong>ES:</strong> Precio/Beneficio: precio acción / EPS. Indica cuántas veces se paga el beneficio.</p><p><strong>EN:</strong> Price-to-Earnings: share price / EPS. Indicates how many times earnings are paid.</p></details>
+    <details><summary>Margen Neto (Net Margin)</summary><p><strong>ES:</strong> Beneficio neto / ingresos. % de ingresos que queda como beneficio.</p><p><strong>EN:</strong> Net profit / revenue. % of revenue remaining as profit.</p></details>
+    <details><summary>Dividend Yield</summary><p><strong>ES:</strong> Rendimiento por dividendo: dividendo anual / precio acción. % retorno vía dividendos.</p><p><strong>EN:</strong> Annual dividend / share price. % return via dividends.</p></details>
+    <details><summary>Market Cap</summary><p><strong>ES:</strong> Capitalización de mercado: precio acción × acciones en circulación. Valor total empresa.</p><p><strong>EN:</strong> Market capitalization: share price × shares outstanding. Total company value.</p></details>
+    <details><summary>Spread</summary><p><strong>ES:</strong> Diferencial: diferencia entre tasas (ej. oficial vs paralelo, Brent-WTI). Mide prima o descuento.</p><p><strong>EN:</strong> Spread: difference between rates (e.g. official vs parallel, Brent-WTI). Measures premium or discount.</p></details>
+    <details><summary>WTI / Brent</summary><p><strong>ES:</strong> West Texas Intermediate (US) y Brent (Mar del Norte). Benchmarks globales de crudo.</p><p><strong>EN:</strong> West Texas Intermediate (US) and Brent (North Sea). Global crude benchmarks.</p></details>
+    <details><summary>OFAC</summary><p><strong>ES:</strong> Office of Foreign Assets Control (US Treasury). Administra sanciones y licencias.</p><p><strong>EN:</strong> Office of Foreign Assets Control (US Treasury). Administers sanctions and licenses.</p></details>
+    <details><summary>BCV</summary><p><strong>ES:</strong> Banco Central de Venezuela. Emite tasa oficial de cambio.</p><p><strong>EN:</strong> Central Bank of Venezuela. Issues official exchange rate.</p></details>
+    <details><summary>Stablecoin</summary><p><strong>ES:</strong> Criptomoneda estable (ej. USDT, USDC) pegged a fiat (USD).</p><p><strong>EN:</strong> Stable cryptocurrency (e.g. USDT, USDC) pegged to fiat (USD).</p></details>
+    <details><summary>Layer 1</summary><p><strong>ES:</strong> Blockchain base (BTC, ETH, SOL) que procesa transacciones nativamente.</p><p><strong>EN:</strong> Base blockchain (BTC, ETH, SOL) that processes transactions natively.</p></details>
+    <details><summary>DeFi</summary><p><strong>ES:</strong> Finanzas Descentralizadas: protocolos on-chain para lending, trading, etc.</p><p><strong>EN:</strong> Decentralized Finance: on-chain protocols for lending, trading, etc.</p></details>
+    <details><summary>ROA</summary><p><strong>ES:</strong> Return on Assets: beneficio neto / activos totales. Eficiencia uso de activos.</p><p><strong>EN:</strong> Return on Assets: net income / total assets. Efficiency of asset use.</p></details>
+    <details><summary>Debt/Equity</summary><p><strong>ES:</strong> Deuda/Patrimonio: deuda total / patrimonio. Apalancamiento financiero.</p><p><strong>EN:</strong> Debt-to-Equity: total debt / equity. Financial leverage.</p></details>
+  </div>
+</div>
+<footer class="footer">
+  <strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 20 Diciembre 2026 AST</strong><br>
+  Datos de fuentes públicas (OilPrice, BCV, CoinGecko/Yahoo, Reuters, Bloomberg, etc.). Verificar con primarias. No es asesoría financiera.
+</footer>
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

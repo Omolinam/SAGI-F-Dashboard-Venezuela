@@ -1,1 +1,156 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAGI-F Dashboard Venezuela | 25 Dic 2026</title>
+<style>
+:root { --bg: #0A121F; --gold: #E3AD4B; --text: #E8E8E8; --card: #121C2B; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+header { background: linear-gradient(90deg, #0A121F, #1a2a40); padding: 1rem 2rem; border-bottom: 3px solid var(--gold); display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; color: var(--gold); font-size:1.6rem; }
+.tabs { display:flex; flex-wrap:wrap; background:#0d1726; border-bottom:1px solid #2a3a50; }
+.tabs button { background:none; border:none; color:#aaa; padding:0.8rem 1.2rem; cursor:pointer; font-size:0.95rem; border-bottom:3px solid transparent; }
+.tabs button.active { color:var(--gold); border-bottom-color:var(--gold); background:#121C2B; }
+.tab-content { display:none; padding:1.5rem 2rem; max-width:1400px; margin:0 auto; }
+.tab-content.active { display:block; }
+.card { background:var(--card); border-radius:8px; padding:1rem; margin:0.8rem 0; border-left:4px solid var(--gold); }
+h2 { color:var(--gold); border-bottom:1px solid #2a3a50; padding-bottom:0.4rem; }
+table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.9rem; }
+th, td { padding:0.5rem; text-align:left; border-bottom:1px solid #2a3a50; }
+th { background:#1a2a40; color:var(--gold); }
+.positive { color:#4ade80; } .negative { color:#f87171; }
+details { background:#121C2B; margin:0.5rem 0; border-radius:6px; border:1px solid #2a3a50; }
+summary { padding:0.8rem 1rem; cursor:pointer; font-weight:600; color:var(--gold); }
+details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
+.footer { text-align:center; padding:1.5rem; color:#666; font-size:0.85rem; border-top:1px solid #2a3a50; margin-top:2rem; }
+@media (max-width:768px) { .tabs button { padding:0.6rem 0.8rem; font-size:0.85rem; } header { flex-direction:column; gap:0.5rem; } }
+</style>
+</head>
+<body>
+<header>
+<h1>SAGI-F Dashboard Venezuela</h1>
+<span>Corte 06:30 AST | 25 Dic 2026</span>
+</header>
+<div class="tabs">
+<button class="active" onclick="openTab('resumen')">Resumen VE</button>
+<button onclick="openTab('petroleo')">Petróleo</button>
+<button onclick="openTab('tc')">Tipo de Cambio</button>
+<button onclick="openTab('noticias')">Noticias</button>
+<button onclick="openTab('cripto')">Top 32 Cripto</button>
+<button onclick="openTab('empresas')">SP-66 Empresas</button>
+<button onclick="openTab('implicaciones')">Implicaciones</button>
+<button onclick="openTab('glosario')">Glosario</button>
+</div>
+
+<div id="resumen" class="tab-content active">
+<h2>Resumen Ejecutivo Venezuela</h2>
+<div class="card"><strong>Petróleo:</strong> WTI 80,93 | Brent 90,80. Producción ~1,2-1,3 M bpd en recuperación bajo GLs OFAC.</div>
+<div class="card"><strong>FX:</strong> BCV 949,22 | Paralelo ~1.100-1.135 | Spread ~15%.</div>
+<div class="card"><strong>Macro:</strong> Inflación mensual ~3,7% | Interanual ~307%. Estabilidad relativa post-transición.</div>
+<div class="card"><strong>Clave SAGI-F:</strong> Monitorear escalamiento producción, nuevas licencias OFAC y presión sobre spread.</div>
+</div>
+
+<div id="petroleo" class="tab-content">
+<h2>Petróleo</h2>
+<div class="card">
+<p><strong>WTI:</strong> USD 80,93/bbl (cierre 24/12)</p>
+<p><strong>Brent:</strong> USD 90,80/bbl (+0,17%)</p>
+<p>Mercados cerrados Navidad. Estabilización geopolítica MENA. YTD fuerte positivo.</p>
+<p><strong>Producción VE:</strong> ~1,15-1,3 M bpd. Orinoco recuperando. Meta 1,4+ requiere inversión masiva.</p>
+<p><strong>OFAC:</strong> GLs 46-52+ expanden lifting, exportación, diluentes, negociación upstream (entidades US; exclusiones RU/IR/CN/CU). Pagos a cuentas Treasury.</p>
+</div>
+</div>
+
+<div id="tc" class="tab-content">
+<h2>Tipo de Cambio</h2>
+<div class="card">
+<p><strong>BCV Oficial:</strong> 949,22 VES/USD (vigente 28/12)</p>
+<p><strong>Paralelo:</strong> ~1.100 – 1.135 VES/USD (Binance P2P / promedio)</p>
+<p><strong>Spread:</strong> ~14-17% (promedio ~15-16%)</p>
+<p><strong>Historial reciente BCV:</strong> Estable ~947-949 desde 21/12. Intervenciones sostienen el oficial.</p>
+</div>
+<table>
+<tr><th>Fecha</th><th>BCV</th><th>Paralelo (aprox)</th><th>Spread</th></tr>
+<tr><td>25/12</td><td>949,22</td><td>~1.110</td><td>~17%</td></tr>
+<tr><td>24/12</td><td>949,22</td><td>~1.105</td><td>~16%</td></tr>
+<tr><td>23/12</td><td>948,97</td><td>~1.100</td><td>~16%</td></tr>
+<tr><td>22/12</td><td>948,46</td><td>~1.084</td><td>~14%</td></tr>
+</table>
+</div>
+
+<div id="noticias" class="tab-content">
+<h2>Noticias Globales Clave</h2>
+<div class="card">Mercados energéticos estables en feriado. Venezuela: recuperación petrolera bajo marco US; conmemoraciones sismos junio; 26 leyes aprobadas en 2026.</div>
+<div class="card">Global: Tregua Ucrania (con violaciones); Gaza; otros focos. Cuba: autorizaciones limitadas reventa crudo VE a sector privado.</div>
+<div class="card">Gacetas: GO 7.096 Comisión Activos Estratégicos. Actividad legislativa alta en reformas tributarias e hidrocarburos.</div>
+</div>
+
+<div id="cripto" class="tab-content">
+<h2>Top 32 Criptomonedas por Nicho (aprox. 25/12/2026)</h2>
+<div class="card"><strong>Layer 1 / SoV:</strong> BTC (~$1,0-1,02T / ~$50k), ETH (~$195B), SOL, BNB, XRP, ADA, AVAX, DOT, TON, NEAR, TRX, BCH, LTC</div>
+<div class="card"><strong>Stablecoins:</strong> USDT (~$170B), USDC (~$69B), DAI, USDS</div>
+<div class="card"><strong>DeFi / Otros:</strong> HYPE, LINK, UNI, AAVE; memes DOGE; privacy ZEC, XMR; LEO</div>
+<p>Total market ~$1,8-1,85T. Dominancia BTC elevada. USDT clave como proxy paralelo VE.</p>
+</div>
+
+<div id="empresas" class="tab-content">
+<h2>SP-66 Empresas Globales + Ratios</h2>
+<table>
+<tr><th>Empresa</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Div Yield</th></tr>
+<tr><td>Apple (AAPL)</td><td>~$5,02T</td><td>~118%</td><td>~38,5</td><td>Alto</td><td>~0,3%</td></tr>
+<tr><td>Alphabet (GOOGL)</td><td>~$3,60T</td><td>~35%</td><td>~15</td><td>Alto</td><td>~0,3%</td></tr>
+<tr><td>Microsoft (MSFT)</td><td>~$3,47T</td><td>Alto</td><td>~24</td><td>Alto</td><td>~0,8%</td></tr>
+<tr><td>NVIDIA (NVDA)</td><td>~$3,40T</td><td>~85%</td><td>~15</td><td>Muy alto</td><td>~0,5%</td></tr>
+<tr><td>Amazon (AMZN)</td><td>~$2,97T</td><td>N/D</td><td>~22</td><td>Moderado</td><td>0%</td></tr>
+<tr><td>Broadcom (AVGO)</td><td>~$1,91T</td><td>~40%</td><td>~43</td><td>Alto</td><td>~0,7%</td></tr>
+<tr><td>Meta (META)</td><td>~$1,88T</td><td>N/D</td><td>~25</td><td>Alto</td><td>~0,3%</td></tr>
+<tr><td>Saudi Aramco</td><td>~$1,70T</td><td>N/D</td><td>N/D</td><td>Alto</td><td>N/D</td></tr>
+<tr><td>TSMC</td><td>~$1,81T</td><td>N/D</td><td>N/D</td><td>Alto</td><td>~1,1%</td></tr>
+<tr><td>Tesla (TSLA)</td><td>~$1,56T</td><td>N/D</td><td>Muy alto</td><td>N/D</td><td>0%</td></tr>
+</table>
+<p style="font-size:0.85rem;color:#aaa;">Ratios aproximados o N/D cuando no disponibles en fuentes al corte. Lista representativa top market cap global.</p>
+</div>
+
+<div id="implicaciones" class="tab-content">
+<h2>Implicaciones SAGI-F</h2>
+<div class="card"><strong>Energía:</strong> Upside producción bajo GLs OFAC, pero limitado por infraestructura y exclusiones. Monitorear nuevas autorizaciones y precios.</div>
+<div class="card"><strong>FX & Macro:</strong> Spread persistente; BCV sostiene con ingresos petroleros. Inflación aún muy alta → dólarización de facto y uso crypto (USDT).</div>
+<div class="card"><strong>Acción:</strong> Priorizar exposición controlada hidrocarburos + coberturas FX/crypto. Vigilancia geopolítica y reformas.</div>
+</div>
+
+<div id="glosario" class="tab-content">
+<h2>Glosario de Términos</h2>
+<details><summary>ROE (Return on Equity)</summary><p><strong>ES:</strong> Rentabilidad sobre el patrimonio. Mide la ganancia generada por cada unidad de capital propio.<br><strong>EN:</strong> Profitability relative to shareholders’ equity. Indicates how efficiently a company uses equity capital.</p></details>
+<details><summary>P/E (Price-to-Earnings)</summary><p><strong>ES:</strong> Relación precio/beneficio. Indica cuánto pagan los inversores por cada unidad de ganancia.<br><strong>EN:</strong> Price-to-Earnings ratio. Shows how much investors pay per unit of earnings.</p></details>
+<details><summary>Margen Neto (Net Margin)</summary><p><strong>ES:</strong> Porcentaje de ingresos que queda como utilidad neta después de todos los gastos e impuestos.<br><strong>EN:</strong> Percentage of revenue remaining as net profit after all expenses and taxes.</p></details>
+<details><summary>Dividend Yield</summary><p><strong>ES:</strong> Rendimiento por dividendo. Dividendo anual dividido por el precio de la acción, expresado en %.<br><strong>EN:</strong> Annual dividend per share divided by the share price, expressed as a percentage.</p></details>
+<details><summary>Market Cap (Capitalización de Mercado)</summary><p><strong>ES:</strong> Valor total de mercado de una empresa: precio de la acción × número de acciones en circulación.<br><strong>EN:</strong> Total market value of a company: share price × shares outstanding.</p></details>
+<details><summary>Spread (Brecha cambiaria)</summary><p><strong>ES:</strong> Diferencia porcentual entre el tipo de cambio oficial (BCV) y el paralelo.<br><strong>EN:</strong> Percentage difference between the official (BCV) and parallel exchange rates.</p></details>
+<details><summary>WTI / Brent</summary><p><strong>ES:</strong> WTI: crudo de referencia de EE.UU. (NYMEX). Brent: referencia global (ICE). Precios en USD/barril.<br><strong>EN:</strong> WTI: US benchmark crude (NYMEX). Brent: global benchmark (ICE). Quoted in USD per barrel.</p></details>
+<details><summary>OFAC</summary><p><strong>ES:</strong> Office of Foreign Assets Control (Tesoro EE.UU.). Administra sanciones y emite General Licenses (GLs) que autorizan ciertas transacciones.<br><strong>EN:</strong> U.S. Treasury Office of Foreign Assets Control. Administers sanctions and issues General Licenses authorizing specific transactions.</p></details>
+<details><summary>BCV</summary><p><strong>ES:</strong> Banco Central de Venezuela. Publica la tasa oficial de cambio y conduce política monetaria/cambiaria.<br><strong>EN:</strong> Central Bank of Venezuela. Publishes the official exchange rate and conducts monetary/FX policy.</p></details>
+<details><summary>Stablecoin</summary><p><strong>ES:</strong> Criptomoneda diseñada para mantener valor estable (generalmente 1:1 con USD), ej. USDT, USDC. Ampliamente usada en Venezuela como paralelo.<br><strong>EN:</strong> Cryptocurrency designed to maintain stable value (usually 1:1 with USD), e.g. USDT, USDC. Widely used in Venezuela as a parallel dollar.</p></details>
+<details><summary>Layer 1</summary><p><strong>ES:</strong> Blockchain base (capa 1) con su propia red y consenso, ej. Bitcoin, Ethereum, Solana.<br><strong>EN:</strong> Base-layer blockchain with its own network and consensus, e.g. Bitcoin, Ethereum, Solana.</p></details>
+<details><summary>DeFi</summary><p><strong>ES:</strong> Finanzas Descentralizadas. Protocolos sobre blockchain que ofrecen servicios financieros sin intermediarios tradicionales.<br><strong>EN:</strong> Decentralized Finance. Blockchain protocols offering financial services without traditional intermediaries.</p></details>
+<details><summary>ROA (Return on Assets)</summary><p><strong>ES:</strong> Rentabilidad sobre activos. Mide la eficiencia con que la empresa genera utilidades a partir de sus activos totales.<br><strong>EN:</strong> Return on Assets. Measures how efficiently a company generates profit from its total assets.</p></details>
+<details><summary>Debt/Equity (Deuda/Patrimonio)</summary><p><strong>ES:</strong> Ratio de apalancamiento: deuda total dividida entre patrimonio. Indica el nivel de financiamiento con deuda.
+<strong>EN:</strong> Leverage ratio: total debt divided by equity. Indicates the degree of debt financing.</p></details>
+</div>
+
+<div class="footer">
+<strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 25 de diciembre de 2026 AST</strong><br>
+Datos aproximados al corte; verificar fuentes primarias para decisiones.
+</div>
+
+<script>
+function openTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>

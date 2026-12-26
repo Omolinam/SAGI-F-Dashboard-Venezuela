@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAGI-F Dashboard Venezuela | 25 Dic 2026</title>
+<title>SAGI-F Dashboard Venezuela | 26 Dic 2026</title>
 <style>
 :root { --bg: #0A121F; --gold: #E3AD4B; --text: #E8E8E8; --card: #121C2B; }
 * { box-sizing: border-box; }
@@ -17,8 +17,8 @@ header h1 { margin:0; color: var(--gold); font-size:1.6rem; }
 .tab-content.active { display:block; }
 .card { background:var(--card); border-radius:8px; padding:1rem; margin:0.8rem 0; border-left:4px solid var(--gold); }
 h2 { color:var(--gold); border-bottom:1px solid #2a3a50; padding-bottom:0.4rem; }
-table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.9rem; }
-th, td { padding:0.5rem; text-align:left; border-bottom:1px solid #2a3a50; }
+table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.85rem; }
+th, td { padding:0.45rem; text-align:left; border-bottom:1px solid #2a3a50; }
 th { background:#1a2a40; color:var(--gold); }
 .positive { color:#4ade80; } .negative { color:#f87171; }
 details { background:#121C2B; margin:0.5rem 0; border-radius:6px; border:1px solid #2a3a50; }
@@ -31,7 +31,7 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 <body>
 <header>
 <h1>SAGI-F Dashboard Venezuela</h1>
-<span>Corte 06:30 AST | 25 Dic 2026</span>
+<span>Corte 06:30 AST | 26 Dic 2026</span>
 </header>
 <div class="tabs">
 <button class="active" onclick="openTab('resumen')">Resumen VE</button>
@@ -45,79 +45,91 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 </div>
 
 <div id="resumen" class="tab-content active">
-<h2>Resumen Ejecutivo Venezuela</h2>
-<div class="card"><strong>Petróleo:</strong> WTI 80,93 | Brent 90,80. Producción ~1,2-1,3 M bpd en recuperación bajo GLs OFAC.</div>
-<div class="card"><strong>FX:</strong> BCV 949,22 | Paralelo ~1.100-1.135 | Spread ~15%.</div>
-<div class="card"><strong>Macro:</strong> Inflación mensual ~3,7% | Interanual ~307%. Estabilidad relativa post-transición.</div>
-<div class="card"><strong>Clave SAGI-F:</strong> Monitorear escalamiento producción, nuevas licencias OFAC y presión sobre spread.</div>
+<h2>Resumen Ejecutivo Venezuela – 26 Dic 2026</h2>
+<div class="card"><strong>Petróleo:</strong> WTI USD 80.93/bbl | Brent ~USD 88.22/bbl. Producción VE ~1.20-1.25 M bpd en recuperación bajo General Licenses OFAC. Chevron y majors avanzan.</div>
+<div class="card"><strong>FX:</strong> BCV oficial 949.22 VES/USD | Paralelo (Binance P2P) ~1.118 VES/USD | Spread ~17.8%.</div>
+<div class="card"><strong>Macro:</strong> Inflación mensual Nov ~3.7% (BCV); interanual ~307% / YTD ~258%. Estabilidad relativa en recuperación post-transición.</div>
+<div class="card"><strong>Clave SAGI-F:</strong> Monitorear ramp-up producción petrolera, nuevas GLs OFAC, presión sobre spread y flujos crypto (USDT). Infraestructura limita upside inmediato.</div>
 </div>
 
 <div id="petroleo" class="tab-content">
-<h2>Petróleo</h2>
+<h2>Petróleo (WTI / Brent + OFAC)</h2>
 <div class="card">
-<p><strong>WTI:</strong> USD 80,93/bbl (cierre 24/12)</p>
-<p><strong>Brent:</strong> USD 90,80/bbl (+0,17%)</p>
-<p>Mercados cerrados Navidad. Estabilización geopolítica MENA. YTD fuerte positivo.</p>
-<p><strong>Producción VE:</strong> ~1,15-1,3 M bpd. Orinoco recuperando. Meta 1,4+ requiere inversión masiva.</p>
-<p><strong>OFAC:</strong> GLs 46-52+ expanden lifting, exportación, diluentes, negociación upstream (entidades US; exclusiones RU/IR/CN/CU). Pagos a cuentas Treasury.</p>
+<p><strong>WTI (NYMEX):</strong> USD 80.93/bbl (estabilizado post-feriado)</p>
+<p><strong>Brent (ICE):</strong> ~USD 88.22/bbl</p>
+<p>Mercados cerrados Navidad; volatilidad MENA contenida. YTD positivo fuerte.</p>
+<p><strong>Producción Venezuela:</strong> ~1.20-1.25 millones bpd (recuperación desde ~0.85-0.9 M bpd finales 2025). Meta oficial ~1.4 M bpd fin de año optimista; cuellos de botella en puertos, pipelines, diluentes y energía.</p>
+<p><strong>OFAC / Licencias:</strong> Serie de General Licenses (GL 46A/B, 47-52A, 5BB etc.) autorizan lifting, exportación, venta, almacenamiento, diluentes US, negociación contratos upstream (entidades US establecidas; exclusiones RU/IR/CN/CU/KP). Pagos a cuentas Treasury designadas. Chevron, Eni, Repsol, Shell, BP operan; inversiones anunciadas (Chevron ~$7B plan 5 años para ~600k bpd).</p>
+<p>Exportaciones rebotaron bajo gestión US-coordinada. Infraestructura deteriorada requiere años de CAPEX masivo.</p>
 </div>
 </div>
 
 <div id="tc" class="tab-content">
-<h2>Tipo de Cambio</h2>
+<h2>Tipo de Cambio BCV y Paralelo</h2>
 <div class="card">
-<p><strong>BCV Oficial:</strong> 949,22 VES/USD (vigente 28/12)</p>
-<p><strong>Paralelo:</strong> ~1.100 – 1.135 VES/USD (Binance P2P / promedio)</p>
-<p><strong>Spread:</strong> ~14-17% (promedio ~15-16%)</p>
-<p><strong>Historial reciente BCV:</strong> Estable ~947-949 desde 21/12. Intervenciones sostienen el oficial.</p>
+<p><strong>BCV Oficial:</strong> 949.22 VES/USD (vigente / publicado para 28/12)</p>
+<p><strong>Paralelo (Binance P2P / USDT):</strong> ~1.118 VES/USD (rango compra/venta ~1.116-1.120)</p>
+<p><strong>Spread:</strong> ~17.8% ((paralelo - oficial)/oficial)</p>
+<p><strong>Historial 7 días (aprox.):</strong> BCV muy estable ~948-949. Paralelo fluctuó ~1.080-1.120 según fuentes.</p>
 </div>
 <table>
-<tr><th>Fecha</th><th>BCV</th><th>Paralelo (aprox)</th><th>Spread</th></tr>
-<tr><td>25/12</td><td>949,22</td><td>~1.110</td><td>~17%</td></tr>
-<tr><td>24/12</td><td>949,22</td><td>~1.105</td><td>~16%</td></tr>
-<tr><td>23/12</td><td>948,97</td><td>~1.100</td><td>~16%</td></tr>
-<tr><td>22/12</td><td>948,46</td><td>~1.084</td><td>~14%</td></tr>
+<tr><th>Fecha</th><th>BCV Oficial</th><th>Paralelo (aprox.)</th><th>Spread</th></tr>
+<tr><td>26/12</td><td>949.22</td><td>1.118</td><td>~17.8%</td></tr>
+<tr><td>25/12</td><td>949.22</td><td>~1.110</td><td>~17%</td></tr>
+<tr><td>24/12</td><td>949.22</td><td>~1.105</td><td>~16.4%</td></tr>
+<tr><td>23/12</td><td>948.97</td><td>~1.100</td><td>~15.9%</td></tr>
+<tr><td>22/12</td><td>948.46</td><td>~1.087</td><td>~14.6%</td></tr>
+<tr><td>21/12</td><td>947.40</td><td>~1.097</td><td>~15.8%</td></tr>
 </table>
+<p style="font-size:0.85rem;color:#aaa;">Fuentes: BCV, Binance P2P, trackers locales (DolarBeta, etc.). Spread persistente refleja control oficial vs mercado real.</p>
 </div>
 
 <div id="noticias" class="tab-content">
-<h2>Noticias Globales Clave</h2>
-<div class="card">Mercados energéticos estables en feriado. Venezuela: recuperación petrolera bajo marco US; conmemoraciones sismos junio; 26 leyes aprobadas en 2026.</div>
-<div class="card">Global: Tregua Ucrania (con violaciones); Gaza; otros focos. Cuba: autorizaciones limitadas reventa crudo VE a sector privado.</div>
-<div class="card">Gacetas: GO 7.096 Comisión Activos Estratégicos. Actividad legislativa alta en reformas tributarias e hidrocarburos.</div>
+<h2>Noticias Globales Clave + Gacetas</h2>
+<div class="card"><strong>Venezuela / Energía:</strong> Recuperación petrolera continua bajo marco OFAC. Chevron y otros majors anuncian planes de inversión. Producción en alza pero limitada por infraestructura. Transición política (Delcy Rodríguez interina; elecciones pendientes). Conmemoraciones sismos junio 2026.</div>
+<div class="card"><strong>Global:</strong> Precios petróleo estables post-feriados. Focos geopolíticos MENA, Ucrania (tregua con violaciones), otros. US mantiene control sobre ventas petroleras VE y flujos.</div>
+<div class="card"><strong>Gacetas Oficiales:</strong> GO Extraordinaria 7.096 (26/11/2026): Creación Comisión Especial Clasificación Activos Estratégicos del Estado. Actividad legislativa alta 2026: 26 leyes (reformas tributarias, hidrocarburos, etc.). Otras GO recientes sobre designaciones y estructura presupuestaria.</div>
+<div class="card"><strong>Complementos:</strong> Inflación desacelerando mensualmente pero aún extremadamente alta. Dolarización de facto y uso intensivo USDT. Sanciones residuales; 462 designaciones SDN VE trackeadas. Producción y exportaciones bajo supervisión US.</div>
 </div>
 
 <div id="cripto" class="tab-content">
-<h2>Top 32 Criptomonedas por Nicho (aprox. 25/12/2026)</h2>
-<div class="card"><strong>Layer 1 / SoV:</strong> BTC (~$1,0-1,02T / ~$50k), ETH (~$195B), SOL, BNB, XRP, ADA, AVAX, DOT, TON, NEAR, TRX, BCH, LTC</div>
-<div class="card"><strong>Stablecoins:</strong> USDT (~$170B), USDC (~$69B), DAI, USDS</div>
-<div class="card"><strong>DeFi / Otros:</strong> HYPE, LINK, UNI, AAVE; memes DOGE; privacy ZEC, XMR; LEO</div>
-<p>Total market ~$1,8-1,85T. Dominancia BTC elevada. USDT clave como proxy paralelo VE.</p>
+<h2>Top 32 Criptomonedas por Nicho (corte ~26/12/2026)</h2>
+<div class="card"><strong>Layer 1 / Store of Value:</strong> BTC (~$980B-$1.0T, ~$48.8-49k), ETH (~$191B), BNB (~$61B), SOL (~$36B), XRP (~$51B), TRX (~$27B), ADA, AVAX, DOT, TON, NEAR, BCH, LTC, XMR, ZEC</div>
+<div class="card"><strong>Stablecoins:</strong> USDT (~$169.8B), USDC (~$69.3B), USDS, DAI, USDE, RLUSD, PYUSD, etc. (clave en VE como paralelo)</div>
+<div class="card"><strong>DeFi / Yield / Otros:</strong> HYPE (Hyperliquid ~$17B), LINK, UNI, AAVE, LDO; memes DOGE (~$7.7B); privacy ZEC, XMR; LEO, otros</div>
+<div class="card"><strong>Layer 2 / Infra:</strong> Varios en ecosistemas ETH/SOL. Total market cap cripto ~$1.8-1.87T. Dominancia BTC alta (~55-58%). Volatilidad moderada; USDT liquidez crítica para VE.</div>
+<p>Datos aproximados de CoinMarketCap / trackers. Nicho prioritario para SAGI-F: stablecoins como vehículo FX paralelo.</p>
 </div>
 
 <div id="empresas" class="tab-content">
-<h2>SP-66 Empresas Globales + Ratios</h2>
+<h2>SP-66 Empresas Globales + RATIOS (aprox. 26/12/2026)</h2>
 <table>
-<tr><th>Empresa</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Div Yield</th></tr>
-<tr><td>Apple (AAPL)</td><td>~$5,02T</td><td>~118%</td><td>~38,5</td><td>Alto</td><td>~0,3%</td></tr>
-<tr><td>Alphabet (GOOGL)</td><td>~$3,60T</td><td>~35%</td><td>~15</td><td>Alto</td><td>~0,3%</td></tr>
-<tr><td>Microsoft (MSFT)</td><td>~$3,47T</td><td>Alto</td><td>~24</td><td>Alto</td><td>~0,8%</td></tr>
-<tr><td>NVIDIA (NVDA)</td><td>~$3,40T</td><td>~85%</td><td>~15</td><td>Muy alto</td><td>~0,5%</td></tr>
-<tr><td>Amazon (AMZN)</td><td>~$2,97T</td><td>N/D</td><td>~22</td><td>Moderado</td><td>0%</td></tr>
-<tr><td>Broadcom (AVGO)</td><td>~$1,91T</td><td>~40%</td><td>~43</td><td>Alto</td><td>~0,7%</td></tr>
-<tr><td>Meta (META)</td><td>~$1,88T</td><td>N/D</td><td>~25</td><td>Alto</td><td>~0,3%</td></tr>
-<tr><td>Saudi Aramco</td><td>~$1,70T</td><td>N/D</td><td>N/D</td><td>Alto</td><td>N/D</td></tr>
-<tr><td>TSMC</td><td>~$1,81T</td><td>N/D</td><td>N/D</td><td>Alto</td><td>~1,1%</td></tr>
-<tr><td>Tesla (TSLA)</td><td>~$1,56T</td><td>N/D</td><td>Muy alto</td><td>N/D</td><td>0%</td></tr>
+<tr><th>Empresa</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Dividend Yield</th></tr>
+<tr><td>Apple (AAPL)</td><td>~$5.02-5.03T</td><td>~118-150%</td><td>~38.5</td><td>~27.6%</td><td>~0.3%</td></tr>
+<tr><td>Alphabet (GOOGL)</td><td>~$3.58-3.60T</td><td>~30-35%</td><td>~15.3</td><td>~32%</td><td>~0.3%</td></tr>
+<tr><td>Microsoft (MSFT)</td><td>~$3.47T</td><td>~35-40%</td><td>~24.4</td><td>~40-41%</td><td>~0.8%</td></tr>
+<tr><td>NVIDIA (NVDA)</td><td>~$3.40T</td><td>~80-100%</td><td>~15.2</td><td>~55-62%</td><td>~0.4-0.5%</td></tr>
+<tr><td>Amazon (AMZN)</td><td>~$2.97T</td><td>~15-20%</td><td>~22</td><td>~10-11%</td><td>0% / N/D</td></tr>
+<tr><td>Broadcom (AVGO)</td><td>~$1.91T</td><td>~40%</td><td>~42-44</td><td>~43%</td><td>~0.7%</td></tr>
+<tr><td>Meta (META)</td><td>~$1.88-1.89T</td><td>~30%</td><td>~25</td><td>~30%</td><td>~0.3%</td></tr>
+<tr><td>Tesla (TSLA)</td><td>~$1.56T</td><td>Bajo</td><td>Muy alto (~400+)</td><td>~4%</td><td>0%</td></tr>
+<tr><td>TSMC</td><td>~$1.81T</td><td>~30%</td><td>~22</td><td>~51%</td><td>~1.1%</td></tr>
+<tr><td>Saudi Aramco</td><td>~$1.7T</td><td>N/D</td><td>N/D</td><td>Alto</td><td>N/D</td></tr>
+<tr><td>Exxon (XOM)</td><td>~$650-690B</td><td>~15%</td><td>~16-17</td><td>~10%</td><td>~2.7%</td></tr>
+<tr><td>Chevron (CVX)</td><td>~$410B</td><td>~10-12%</td><td>~15</td><td>~8-10%</td><td>~4%+</td></tr>
+<tr><td>Berkshire (BRK.B)</td><td>~$1.25T</td><td>N/D</td><td>~16</td><td>N/D</td><td>0%</td></tr>
+<tr><td>Eli Lilly (LLY)</td><td>~$1.20T</td><td>Alto</td><td>~42</td><td>Alto</td><td>N/D</td></tr>
+<tr><td>Walmart (WMT)</td><td>~$987B</td><td>~20%</td><td>~47</td><td>~2-3%</td><td>~0.8%</td></tr>
 </table>
-<p style="font-size:0.85rem;color:#aaa;">Ratios aproximados o N/D cuando no disponibles en fuentes al corte. Lista representativa top market cap global.</p>
+<p style="font-size:0.85rem;color:#aaa;">Lista representativa top global (estilo SP-66 / mega-caps). Ratios aproximados o N/D cuando no disponibles al corte. Fuentes: trackers financieros. Para SAGI-F: exposición selectiva energía (CVX, XOM) y tech de alta calidad.</p>
 </div>
 
 <div id="implicaciones" class="tab-content">
 <h2>Implicaciones SAGI-F</h2>
-<div class="card"><strong>Energía:</strong> Upside producción bajo GLs OFAC, pero limitado por infraestructura y exclusiones. Monitorear nuevas autorizaciones y precios.</div>
-<div class="card"><strong>FX & Macro:</strong> Spread persistente; BCV sostiene con ingresos petroleros. Inflación aún muy alta → dólarización de facto y uso crypto (USDT).</div>
-<div class="card"><strong>Acción:</strong> Priorizar exposición controlada hidrocarburos + coberturas FX/crypto. Vigilancia geopolítica y reformas.</div>
+<div class="card"><strong>Energía / Petróleo:</strong> Upside claro en producción bajo GLs OFAC, pero limitado corto plazo por infraestructura y exclusiones geopolíticas. Priorizar monitoring de nuevas autorizaciones, CAPEX de majors (Chevron et al.) y precios WTI/Brent. Riesgo residual de re-sanciones o disrupciones.</div>
+<div class="card"><strong>FX & Macro:</strong> Spread ~18% persistente; BCV ancla oficial con ingresos petroleros crecientes. Inflación alta sostiene dolarización y demanda USDT. Coberturas FX/crypto recomendadas. Monitorear liquidez monetaria y intervenciones.</div>
+<div class="card"><strong>Geopolítica & Reformas:</strong> Transición en curso; estabilidad relativa favorece inversiones. Vigilancia sobre elecciones, reformas hidrocarburos/tributarias y relaciones US-VE. Sanciones residuales y designaciones SDN.</div>
+<div class="card"><strong>Acción recomendada:</strong> Exposición controlada a hidrocarburos VE vía majors licenciadas + coberturas (USDT/stablecoins, FX). Diversificación global SP-66 style en tech/energy de calidad. Dashboard diario para tracking de spreads, producción y GLs.</div>
 </div>
 
 <div id="glosario" class="tab-content">
@@ -135,13 +147,12 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 <details><summary>Layer 1</summary><p><strong>ES:</strong> Blockchain base (capa 1) con su propia red y consenso, ej. Bitcoin, Ethereum, Solana.<br><strong>EN:</strong> Base-layer blockchain with its own network and consensus, e.g. Bitcoin, Ethereum, Solana.</p></details>
 <details><summary>DeFi</summary><p><strong>ES:</strong> Finanzas Descentralizadas. Protocolos sobre blockchain que ofrecen servicios financieros sin intermediarios tradicionales.<br><strong>EN:</strong> Decentralized Finance. Blockchain protocols offering financial services without traditional intermediaries.</p></details>
 <details><summary>ROA (Return on Assets)</summary><p><strong>ES:</strong> Rentabilidad sobre activos. Mide la eficiencia con que la empresa genera utilidades a partir de sus activos totales.<br><strong>EN:</strong> Return on Assets. Measures how efficiently a company generates profit from its total assets.</p></details>
-<details><summary>Debt/Equity (Deuda/Patrimonio)</summary><p><strong>ES:</strong> Ratio de apalancamiento: deuda total dividida entre patrimonio. Indica el nivel de financiamiento con deuda.
-<strong>EN:</strong> Leverage ratio: total debt divided by equity. Indicates the degree of debt financing.</p></details>
+<details><summary>Debt/Equity (Deuda/Patrimonio)</summary><p><strong>ES:</strong> Ratio de apalancamiento: deuda total dividida entre patrimonio. Indica el nivel de financiamiento con deuda.<br><strong>EN:</strong> Leverage ratio: total debt divided by equity. Indicates the degree of debt financing.</p></details>
 </div>
 
 <div class="footer">
-<strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 25 de diciembre de 2026 AST</strong><br>
-Datos aproximados al corte; verificar fuentes primarias para decisiones.
+<strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 26 de diciembre de 2026 AST</strong><br>
+Datos aproximados al corte 06:30 AST; verificar fuentes primarias para decisiones operativas.
 </div>
 
 <script>

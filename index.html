@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAGI-F Dashboard Venezuela | 26 Dic 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root { --bg: #0A121F; --gold: #E3AD4B; --text: #E8E8E8; --card: #121C2B; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-header { background: linear-gradient(90deg, #0A121F, #1a2a40); padding: 1rem 2rem; border-bottom: 3px solid var(--gold); display:flex; justify-content:space-between; align-items:center; }
+header { background: linear-gradient(90deg, #0A121F, #1a2a40); padding: 1rem 2rem; border-bottom: 3px solid var(--gold); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
 header h1 { margin:0; color: var(--gold); font-size:1.6rem; }
 .tabs { display:flex; flex-wrap:wrap; background:#0d1726; border-bottom:1px solid #2a3a50; }
 .tabs button { background:none; border:none; color:#aaa; padding:0.8rem 1.2rem; cursor:pointer; font-size:0.95rem; border-bottom:3px solid transparent; }
@@ -17,6 +18,7 @@ header h1 { margin:0; color: var(--gold); font-size:1.6rem; }
 .tab-content.active { display:block; }
 .card { background:var(--card); border-radius:8px; padding:1rem; margin:0.8rem 0; border-left:4px solid var(--gold); }
 h2 { color:var(--gold); border-bottom:1px solid #2a3a50; padding-bottom:0.4rem; }
+h3 { color:var(--gold); margin:1rem 0 0.5rem; font-size:1.05rem; }
 table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.85rem; }
 th, td { padding:0.45rem; text-align:left; border-bottom:1px solid #2a3a50; }
 th { background:#1a2a40; color:var(--gold); }
@@ -25,7 +27,16 @@ details { background:#121C2B; margin:0.5rem 0; border-radius:6px; border:1px sol
 summary { padding:0.8rem 1rem; cursor:pointer; font-weight:600; color:var(--gold); }
 details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 .footer { text-align:center; padding:1.5rem; color:#666; font-size:0.85rem; border-top:1px solid #2a3a50; margin-top:2rem; }
-@media (max-width:768px) { .tabs button { padding:0.6rem 0.8rem; font-size:0.85rem; } header { flex-direction:column; gap:0.5rem; } }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.8rem; margin:1rem 0; }
+.kpi { background:#0F1828; border-radius:8px; padding:0.9rem; text-align:center; border:1px solid #2a3a50; }
+.kpi .val { font-size:1.35rem; color:var(--gold); font-weight:700; }
+.kpi .lbl { font-size:0.75rem; opacity:0.85; margin-top:0.2rem; }
+.charts-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:1.2rem 0; }
+.chart-box { background:var(--card); border-radius:8px; padding:1rem; border:1px solid #2a3a50; }
+.chart-box h3 { margin-top:0; font-size:0.95rem; }
+.chart-box canvas { max-height:260px; }
+@media (max-width:900px) { .charts-grid { grid-template-columns:1fr; } }
+@media (max-width:768px) { .tabs button { padding:0.6rem 0.8rem; font-size:0.85rem; } header { flex-direction:column; } }
 </style>
 </head>
 <body>
@@ -46,7 +57,33 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 
 <div id="resumen" class="tab-content active">
 <h2>Resumen Ejecutivo Venezuela – 26 Dic 2026</h2>
-<div class="card"><strong>Petróleo:</strong> WTI USD 80.93/bbl | Brent ~USD 88.22/bbl. Producción VE ~1.20-1.25 M bpd en recuperación bajo General Licenses OFAC. Chevron y majors avanzan.</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">$80.93</div><div class="lbl">WTI USD/bbl</div></div>
+  <div class="kpi"><div class="val">~$90.80</div><div class="lbl">Brent USD/bbl</div></div>
+  <div class="kpi"><div class="val">949.22</div><div class="lbl">BCV VES/USD</div></div>
+  <div class="kpi"><div class="val">~1.118</div><div class="lbl">Paralelo VES/USD</div></div>
+  <div class="kpi"><div class="val">~17.8%</div><div class="lbl">Spread FX</div></div>
+  <div class="kpi"><div class="val">~3.7%</div><div class="lbl">Inflación Nov</div></div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-box">
+    <h3>Petróleo – WTI vs Brent (semana reciente)</h3>
+    <canvas id="oilChart"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>Tipo de Cambio – BCV vs Paralelo (7 días)</h3>
+    <canvas id="fxChart"></canvas>
+  </div>
+</div>
+
+<div class="chart-box" style="margin-bottom:1rem;">
+  <h3>Spread FX (%) – últimos 6 días</h3>
+  <canvas id="spreadChart" height="80"></canvas>
+</div>
+
+<div class="card"><strong>Petróleo:</strong> WTI USD 80.93/bbl | Brent ~USD 90.80/bbl. Producción VE ~1.20-1.25 M bpd en recuperación bajo General Licenses OFAC. Chevron y majors avanzan.</div>
 <div class="card"><strong>FX:</strong> BCV oficial 949.22 VES/USD | Paralelo (Binance P2P) ~1.118 VES/USD | Spread ~17.8%.</div>
 <div class="card"><strong>Macro:</strong> Inflación mensual Nov ~3.7% (BCV); interanual ~307% / YTD ~258%. Estabilidad relativa en recuperación post-transición.</div>
 <div class="card"><strong>Clave SAGI-F:</strong> Monitorear ramp-up producción petrolera, nuevas GLs OFAC, presión sobre spread y flujos crypto (USDT). Infraestructura limita upside inmediato.</div>
@@ -56,8 +93,8 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 <h2>Petróleo (WTI / Brent + OFAC)</h2>
 <div class="card">
 <p><strong>WTI (NYMEX):</strong> USD 80.93/bbl (estabilizado post-feriado)</p>
-<p><strong>Brent (ICE):</strong> ~USD 88.22/bbl</p>
-<p>Mercados cerrados Navidad; volatilidad MENA contenida. YTD positivo fuerte.</p>
+<p><strong>Brent (ICE):</strong> ~USD 90.80/bbl</p>
+<p>Mercados cerrados Navidad; volatilidad MENA contenida. YTD positivo fuerte (~+40% WTI / ~+48% Brent).</p>
 <p><strong>Producción Venezuela:</strong> ~1.20-1.25 millones bpd (recuperación desde ~0.85-0.9 M bpd finales 2025). Meta oficial ~1.4 M bpd fin de año optimista; cuellos de botella en puertos, pipelines, diluentes y energía.</p>
 <p><strong>OFAC / Licencias:</strong> Serie de General Licenses (GL 46A/B, 47-52A, 5BB etc.) autorizan lifting, exportación, venta, almacenamiento, diluentes US, negociación contratos upstream (entidades US establecidas; exclusiones RU/IR/CN/CU/KP). Pagos a cuentas Treasury designadas. Chevron, Eni, Repsol, Shell, BP operan; inversiones anunciadas (Chevron ~$7B plan 5 años para ~600k bpd).</p>
 <p>Exportaciones rebotaron bajo gestión US-coordinada. Infraestructura deteriorada requiere años de CAPEX masivo.</p>
@@ -86,10 +123,10 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 
 <div id="noticias" class="tab-content">
 <h2>Noticias Globales Clave + Gacetas</h2>
-<div class="card"><strong>Venezuela / Energía:</strong> Recuperación petrolera continua bajo marco OFAC. Chevron y otros majors anuncian planes de inversión. Producción en alza pero limitada por infraestructura. Transición política (Delcy Rodríguez interina; elecciones pendientes). Conmemoraciones sismos junio 2026.</div>
-<div class="card"><strong>Global:</strong> Precios petróleo estables post-feriados. Focos geopolíticos MENA, Ucrania (tregua con violaciones), otros. US mantiene control sobre ventas petroleras VE y flujos.</div>
+<div class="card"><strong>Venezuela / Energía:</strong> Recuperación petrolera continua bajo marco OFAC. Chevron y otros majors anuncian planes de inversión. Producción en alza pero limitada por infraestructura. Transición política (Delcy Rodríguez interina; elecciones pendientes).</div>
+<div class="card"><strong>Global:</strong> Precios petróleo estables post-feriados. Focos geopolíticos MENA, Ucrania. US mantiene control sobre ventas petroleras VE y flujos. Crude en curso de +40% anual.</div>
 <div class="card"><strong>Gacetas Oficiales:</strong> GO Extraordinaria 7.096 (26/11/2026): Creación Comisión Especial Clasificación Activos Estratégicos del Estado. Actividad legislativa alta 2026: 26 leyes (reformas tributarias, hidrocarburos, etc.). Otras GO recientes sobre designaciones y estructura presupuestaria.</div>
-<div class="card"><strong>Complementos:</strong> Inflación desacelerando mensualmente pero aún extremadamente alta. Dolarización de facto y uso intensivo USDT. Sanciones residuales; 462 designaciones SDN VE trackeadas. Producción y exportaciones bajo supervisión US.</div>
+<div class="card"><strong>Complementos:</strong> Inflación desacelerando mensualmente pero aún extremadamente alta. Dolarización de facto y uso intensivo USDT. Sanciones residuales; designaciones SDN VE trackeadas. Producción y exportaciones bajo supervisión US.</div>
 </div>
 
 <div id="cripto" class="tab-content">
@@ -152,7 +189,7 @@ details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
 
 <div class="footer">
 <strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 26 de diciembre de 2026 AST</strong><br>
-Datos aproximados al corte 06:30 AST; verificar fuentes primarias para decisiones operativas.
+Datos aproximados al corte 06:30 AST; verificar fuentes primarias para decisiones operativas. Gráficos: Chart.js.
 </div>
 
 <script>
@@ -160,8 +197,151 @@ function openTab(tabId) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
   document.getElementById(tabId).classList.add('active');
-  event.currentTarget.classList.add('active');
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+  else {
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
+    });
+  }
 }
+
+const chartDefaults = {
+  color: '#E8E8E8',
+  borderColor: '#2a3a50',
+  font: { family: 'system-ui' }
+};
+
+Chart.defaults.color = '#c0c0c0';
+Chart.defaults.borderColor = '#2a3a50';
+
+// Oil chart
+new Chart(document.getElementById('oilChart'), {
+  type: 'line',
+  data: {
+    labels: ['18 Dic', '19 Dic', '20 Dic', '22 Dic', '23 Dic', '24 Dic'],
+    datasets: [
+      {
+        label: 'WTI',
+        data: [81.25, 81.10, 81.40, 81.00, 81.20, 80.93],
+        borderColor: '#E3AD4B',
+        backgroundColor: 'rgba(227,173,75,0.15)',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 4
+      },
+      {
+        label: 'Brent',
+        data: [90.02, 90.40, 91.20, 90.90, 91.10, 90.80],
+        borderColor: '#4ade80',
+        backgroundColor: 'rgba(74,222,128,0.1)',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { mode: 'index', intersect: false }
+    },
+    scales: {
+      y: {
+        title: { display: true, text: 'USD/barril' },
+        grid: { color: '#1a2a40' }
+      },
+      x: { grid: { color: '#1a2a40' } }
+    }
+  }
+});
+
+// FX chart
+new Chart(document.getElementById('fxChart'), {
+  type: 'line',
+  data: {
+    labels: ['21 Dic', '22 Dic', '23 Dic', '24 Dic', '25 Dic', '26 Dic'],
+    datasets: [
+      {
+        label: 'BCV Oficial',
+        data: [947.40, 948.46, 948.97, 949.22, 949.22, 949.22],
+        borderColor: '#E3AD4B',
+        backgroundColor: 'rgba(227,173,75,0.12)',
+        tension: 0.25,
+        fill: false,
+        pointRadius: 4
+      },
+      {
+        label: 'Paralelo (est.)',
+        data: [1097, 1087, 1100, 1105, 1110, 1118],
+        borderColor: '#f87171',
+        backgroundColor: 'rgba(248,113,113,0.1)',
+        tension: 0.25,
+        fill: false,
+        pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { mode: 'index', intersect: false }
+    },
+    scales: {
+      y: {
+        title: { display: true, text: 'VES / USD' },
+        grid: { color: '#1a2a40' }
+      },
+      x: { grid: { color: '#1a2a40' } }
+    }
+  }
+});
+
+// Spread chart
+new Chart(document.getElementById('spreadChart'), {
+  type: 'bar',
+  data: {
+    labels: ['21 Dic', '22 Dic', '23 Dic', '24 Dic', '25 Dic', '26 Dic'],
+    datasets: [{
+      label: 'Spread %',
+      data: [15.8, 14.6, 15.9, 16.4, 17.0, 17.8],
+      backgroundColor: [
+        'rgba(227,173,75,0.7)',
+        'rgba(227,173,75,0.65)',
+        'rgba(227,173,75,0.75)',
+        'rgba(248,113,113,0.7)',
+        'rgba(248,113,113,0.8)',
+        'rgba(248,113,113,0.9)'
+      ],
+      borderColor: '#E3AD4B',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => 'Spread: ' + ctx.raw + '%'
+        }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 22,
+        title: { display: true, text: '%' },
+        grid: { color: '#1a2a40' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
 </script>
 </body>
 </html>

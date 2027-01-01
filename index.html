@@ -1,1 +1,240 @@
-PLACEHOLDER_CONTENT
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAGI-F Dashboard Venezuela | 01 Ene 2027</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root { --bg: #0A121F; --gold: #E3AD4B; --text: #E8E8E8; --card: #121C2B; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+header { background: linear-gradient(90deg, #0A121F, #1a2a40); padding: 1rem 2rem; border-bottom: 3px solid var(--gold); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+header h1 { margin:0; color: var(--gold); font-size:1.6rem; }
+.tabs { display:flex; flex-wrap:wrap; background:#0d1726; border-bottom:1px solid #2a3a50; }
+.tabs button { background:none; border:none; color:#aaa; padding:0.8rem 1.2rem; cursor:pointer; font-size:0.95rem; border-bottom:3px solid transparent; }
+.tabs button.active { color:var(--gold); border-bottom-color:var(--gold); background:#121C2B; }
+.tab-content { display:none; padding:1.5rem 2rem; max-width:1400px; margin:0 auto; }
+.tab-content.active { display:block; }
+.card { background:var(--card); border-radius:8px; padding:1rem; margin:0.8rem 0; border-left:4px solid var(--gold); }
+h2 { color:var(--gold); border-bottom:1px solid #2a3a50; padding-bottom:0.4rem; }
+h3 { color:var(--gold); margin:1rem 0 0.5rem; font-size:1.05rem; }
+table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.85rem; }
+th, td { padding:0.45rem; text-align:left; border-bottom:1px solid #2a3a50; }
+th { background:#1a2a40; color:var(--gold); }
+.positive { color:#4ade80; } .negative { color:#f87171; }
+details { background:#121C2B; margin:0.5rem 0; border-radius:6px; border:1px solid #2a3a50; }
+summary { padding:0.8rem 1rem; cursor:pointer; font-weight:600; color:var(--gold); }
+details p { padding:0 1rem 1rem; margin:0; font-size:0.9rem; }
+.footer { text-align:center; padding:1.5rem; color:#666; font-size:0.85rem; border-top:1px solid #2a3a50; margin-top:2rem; }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.8rem; margin:1rem 0; }
+.kpi { background:#0F1828; border-radius:8px; padding:0.9rem; text-align:center; border:1px solid #2a3a50; }
+.kpi .val { font-size:1.35rem; color:var(--gold); font-weight:700; }
+.kpi .lbl { font-size:0.75rem; opacity:0.85; margin-top:0.2rem; }
+.charts-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:1.2rem 0; }
+.chart-box { background:var(--card); border-radius:8px; padding:1rem; border:1px solid #2a3a50; }
+.chart-box h3 { margin-top:0; font-size:0.95rem; }
+.chart-box canvas { max-height:260px; }
+@media (max-width:900px) { .charts-grid { grid-template-columns:1fr; } }
+@media (max-width:768px) { .tabs button { padding:0.6rem 0.8rem; font-size:0.85rem; } header { flex-direction:column; } }
+</style>
+</head>
+<body>
+<header>
+<h1>SAGI-F Dashboard Venezuela</h1>
+<span>Corte 06:30 AST | 01 Ene 2027</span>
+</header>
+<div class="tabs">
+<button class="active" onclick="openTab('resumen')">Resumen VE</button>
+<button onclick="openTab('petroleo')">Petróleo</button>
+<button onclick="openTab('tc')">Tipo de Cambio</button>
+<button onclick="openTab('noticias')">Noticias</button>
+<button onclick="openTab('cripto')">Top 32 Cripto</button>
+<button onclick="openTab('empresas')">SP-66 Empresas</button>
+<button onclick="openTab('implicaciones')">Implicaciones</button>
+<button onclick="openTab('glosario')">Glosario</button>
+</div>
+
+<div id="resumen" class="tab-content active">
+<h2>Resumen Ejecutivo Venezuela – 01 Ene 2027</h2>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">$80.64</div><div class="lbl">WTI USD/bbl</div></div>
+  <div class="kpi"><div class="val">$90.26</div><div class="lbl">Brent USD/bbl</div></div>
+  <div class="kpi"><div class="val">950.77</div><div class="lbl">BCV VES/USD</div></div>
+  <div class="kpi"><div class="val">1,118.50</div><div class="lbl">Paralelo VES/USD</div></div>
+  <div class="kpi"><div class="val">17.6%</div><div class="lbl">Spread FX</div></div>
+  <div class="kpi"><div class="val">~1.15M</div><div class="lbl">Prod. bpd (OPEC)</div></div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-box">
+    <h3>Petróleo – WTI vs Brent (días recientes)</h3>
+    <canvas id="oilChart"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>Tipo de Cambio – BCV vs Paralelo (7 días)</h3>
+    <canvas id="fxChart"></canvas>
+  </div>
+</div>
+
+<div class="chart-box" style="margin-bottom:1rem;">
+  <h3>Spread FX (%) – últimos 7 días</h3>
+  <canvas id="spreadChart" height="80"></canvas>
+</div>
+
+<div class="card"><strong>Petróleo:</strong> WTI USD 80.64/bbl | Brent USD 90.26/bbl. Producción VE ~1.15 M bpd (OPEC secondary sources Nov 2026); gobierno ~1.25 M. Recuperación bajo GLs OFAC; infraestructura y diluentes limitan upside inmediato. Meta 1.3-1.5M 2027 optimista.</div>
+<div class="card"><strong>FX:</strong> BCV oficial 950.77 VES/USD (fecha valor 4/01/2027) | Paralelo (Binance P2P USDT) ~1,118.50 VES/USD | Spread ~17.6%.</div>
+<div class="card"><strong>Macro:</strong> Inflación mensual Nov 3.7% (BCV); YTD ~258%. BCV target <5% mensual 2027. Dolarización y USDT intensivos. Transición política (Delcy Rodríguez interina). Estabilidad relativa en FX oficial.</div>
+<div class="card"><strong>Clave SAGI-F:</strong> Monitorear ramp-up producción petrolera, nuevas GLs OFAC, presión sobre spread y flujos crypto (USDT). Infraestructura, reformas tributarias recientes y geopolítica regional claves.</div>
+</div>
+
+<div id="petroleo" class="tab-content">
+<h2>Petróleo (WTI / Brent + OFAC)</h2>
+<div class="card">
+<p><strong>WTI (NYMEX):</strong> USD 80.64/bbl</p>
+<p><strong>Brent (ICE):</strong> USD 90.26/bbl</p>
+<p>Precios con leve recuperación al inicio de 2027. Producción Venezuela: ~1.15 M bpd (OPEC secondary Nov); gobierno reporta ~1.25 M. Meta 1.3-1.5M 2027 limitada por infraestructura deteriorada.</p>
+<p><strong>OFAC / Licencias:</strong> GLs 46D/E, 47B, 48C, 50C y relacionadas autorizan lifting, exportación, venta de crudo venezolano, suministro de diluentes y actividades de majors (Chevron, BP, Eni, Repsol, Shell, Maurel & Prom). Contratos bajo ley US, exclusiones a China/Rusia/Irán. Supervisión US en ventas y flujos. PDVSA permanece bloqueada (requiere licencia específica).</p>
+<p>Infraestructura requiere CAPEX masivo. Exportaciones bajo supervisión US. NABEP y otros actores avanzan en campos.</p>
+</div>
+</div>
+
+<div id="tc" class="tab-content">
+<h2>Tipo de Cambio BCV y Paralelo</h2>
+<div class="card">
+<p><strong>BCV Oficial:</strong> 950.77 VES/USD (fecha valor 4/01/2027)</p>
+<p><strong>Paralelo (Binance P2P / USDT):</strong> ~1,118.50 VES/USD</p>
+<p><strong>Spread:</strong> ~17.6%</p>
+<p><strong>Historial 7 días:</strong> BCV estable con leve alza; Paralelo en rango ~1,100-1,130 con presión.</p>
+</div>
+<table>
+<tr><th>Fecha</th><th>BCV Oficial</th><th>Paralelo (aprox.)</th><th>Spread</th></tr>
+<tr><td>01/01</td><td>950.77</td><td>1,118.50</td><td>17.6%</td></tr>
+<tr><td>31/12</td><td>950.65</td><td>~1,114</td><td>~17.2%</td></tr>
+<tr><td>30/12</td><td>950.65</td><td>~1,115</td><td>~17.3%</td></tr>
+<tr><td>29/12</td><td>950.05</td><td>~1,104</td><td>~16.2%</td></tr>
+<tr><td>28/12</td><td>949.22</td><td>~1,100</td><td>~15.9%</td></tr>
+<tr><td>23/12</td><td>948.97</td><td>~1,087</td><td>~14.5%</td></tr>
+</table>
+<p style="font-size:0.85rem;color:#aaa;">Fuentes: BCV, Binance P2P, trackers locales (DolarBeta, El Cambio VE, etc.).</p>
+</div>
+
+<div id="noticias" class="tab-content">
+<h2>Noticias Globales Clave + Gacetas</h2>
+<div class="card"><strong>Venezuela / Energía:</strong> Producción ~1.15-1.25M bpd bajo GLs. Transición política (Delcy Rodríguez interina, un año post-captura Maduro). Acuerdos con majors y NABEP. Infraestructura y diluentes como cuellos de botella. Exportaciones supervisadas por US.</div>
+<div class="card"><strong>Global / Regional:</strong> Precios petróleo WTI 80.64 / Brent 90.26. Focos: residuales en Hormuz, tensiones regionales. Multilateralismo bajo presión.</div>
+<div class="card"><strong>Gacetas Oficiales:</strong> GO Extraordinaria 7.122 (28/12/2026) Reforma ISLR; 7.120 Reforma COT; 7.121 Remisión de Deudas Tributarias. Alto volumen diciembre: reformas fiscales, designaciones, presupuesto.</div>
+<div class="card"><strong>Complementos:</strong> Inflación Nov 3.7% mensual (BCV), YTD ~258% (BCV) / estimaciones IMF más altas. Dolarización de facto y USDT. Sanciones residuales. Producción ~1.15M bpd OPEC.</div>
+</div>
+
+<div id="cripto" class="tab-content">
+<h2>Top 32 Criptomonedas por Nicho (corte ~01/01/2027)</h2>
+<div class="card"><strong>Layer 1:</strong> BTC (~$49,400 / ~$995B), ETH (~$1,610 / ~$197B), SOL (~$60.6 / ~$36B), BNB (~$463), XRP (~$0.75), TRX (~$0.286), ADA, AVAX, NEAR, etc.</div>
+<div class="card"><strong>Stablecoins:</strong> USDT (~$169B), USDC (~$69B), USDS, USDe, DAI (clave en VE para FX paralelo)</div>
+<div class="card"><strong>DeFi:</strong> HYPE (~$71), LINK (~$7.5), UNI, AAVE, etc.</div>
+<div class="card"><strong>Otros / Privacy / Meme:</strong> ZEC (~$1,026), XMR, DOGE, LEO</div>
+<div class="card"><strong>Total market cap:</strong> ~$1.87T. Dominancia BTC alta. Stablecoin total ~$277B.</div>
+<p>Datos aproximados. Nicho prioritario: stablecoins como vehículo FX paralelo en Venezuela.</p>
+</div>
+
+<div id="empresas" class="tab-content">
+<h2>SP-66 Empresas Globales + RATIOS (aprox. 01/01/2027)</h2>
+<table>
+<tr><th>Empresa</th><th>Market Cap</th><th>ROE</th><th>P/E</th><th>Margen Neto</th><th>Dividend Yield</th></tr>
+<tr><td>ExxonMobil (XOM)</td><td>~$660B</td><td>~15%</td><td>~16-17</td><td>~10.5%</td><td>~2.6%</td></tr>
+<tr><td>Chevron (CVX)</td><td>~$416B</td><td>~14%</td><td>~15-16</td><td>~11.9%</td><td>~3.3%</td></tr>
+<tr><td>Shell (SHEL)</td><td>~$276B</td><td>N/D</td><td>~8.5-14</td><td>~10%</td><td>~3.2%</td></tr>
+<tr><td>TotalEnergies (TTE)</td><td>~$187B</td><td>~18%</td><td>~8.5-12</td><td>~10.5%</td><td>~4.5%</td></tr>
+<tr><td>BP (BP)</td><td>~$113B</td><td>N/D</td><td>~13</td><td>N/D</td><td>~4.7%</td></tr>
+<tr><td>ConocoPhillips (COP)</td><td>~$164B</td><td>N/D</td><td>~14-15</td><td>N/D</td><td>~2.7%</td></tr>
+<tr><td>Saudi Aramco</td><td>~$1.7T</td><td>~24%</td><td>N/D</td><td>~21%</td><td>N/D</td></tr>
+<tr><td>PetroChina</td><td>~$313B</td><td>~10%</td><td>N/D</td><td>~5.5%</td><td>N/D</td></tr>
+<tr><td>Eni (E)</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td></tr>
+<tr><td>Repsol</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td><td>N/D</td></tr>
+</table>
+<p style="font-size:0.85rem;color:#aaa;">Lista representativa top global relevante (estilo SP-66 energía). Ratios aproximados o N/D. Para SAGI-F: exposición selectiva energía (CVX, XOM, SHEL, TTE, BP, Eni, Repsol).</p>
+</div>
+
+<div id="implicaciones" class="tab-content">
+<h2>Implicaciones SAGI-F</h2>
+<div class="card"><strong>Energía / Petróleo:</strong> Upside en producción bajo GLs OFAC, limitado por infraestructura. Monitorear CAPEX majors y precios WTI/Brent. Exportaciones y flujos bajo supervisión US. Reformas LOH facilitan participación privada.</div>
+<div class="card"><strong>FX & Macro:</strong> Spread ~17.6% persistente. Inflación alta sostiene demanda USDT. Coberturas recomendadas vía stables. BCV apunta a cerrar brecha en 2027.</div>
+<div class="card"><strong>Geopolítica:</strong> Transición en curso post-captura Maduro. Vigilancia sobre reformas, contratos y control US de ingresos petroleros. No fecha de elección anunciada.</div>
+<div class="card"><strong>Acción:</strong> Exposición controlada a hidrocarburos vía majors + coberturas USDT/FX. Diversificación global. Monitorear Gacetas y nuevas licencias. Reformas tributarias recientes impactan compliance.</div>
+</div>
+
+<div id="glosario" class="tab-content">
+<h2>Glosario de Términos</h2>
+<details><summary>ROE (Return on Equity)</summary><p><strong>ES:</strong> Rentabilidad sobre el patrimonio. Mide la ganancia generada por cada unidad de capital propio.<br><strong>EN:</strong> Profitability relative to shareholders’ equity. Indicates how efficiently a company uses equity capital.</p></details>
+<details><summary>P/E (Price-to-Earnings)</summary><p><strong>ES:</strong> Relación precio/beneficio. Indica cuánto pagan los inversores por cada unidad de ganancia.<br><strong>EN:</strong> Price-to-Earnings ratio. Shows how much investors pay per unit of earnings.</p></details>
+<details><summary>Margen Neto (Net Margin)</summary><p><strong>ES:</strong> Porcentaje de ingresos que queda como utilidad neta después de todos los gastos e impuestos.<br><strong>EN:</strong> Percentage of revenue remaining as net profit after all expenses and taxes.</p></details>
+<details><summary>Dividend Yield</summary><p><strong>ES:</strong> Rendimiento por dividendo. Dividendo anual dividido por el precio de la acción, expresado en %.<br><strong>EN:</strong> Annual dividend per share divided by the share price, expressed as a percentage.</p></details>
+<details><summary>Market Cap (Capitalización de Mercado)</summary><p><strong>ES:</strong> Valor total de mercado de una empresa: precio de la acción × número de acciones en circulación.<br><strong>EN:</strong> Total market value of a company: share price × shares outstanding.</p></details>
+<details><summary>Spread (Brecha cambiaria)</summary><p><strong>ES:</strong> Diferencia porcentual entre el tipo de cambio oficial (BCV) y el paralelo.<br><strong>EN:</strong> Percentage difference between the official (BCV) and parallel exchange rates.</p></details>
+<details><summary>WTI / Brent</summary><p><strong>ES:</strong> WTI: crudo de referencia de EE.UU. (NYMEX). Brent: referencia global (ICE). Precios en USD/barril.<br><strong>EN:</strong> WTI: US benchmark crude (NYMEX). Brent: global benchmark (ICE). Quoted in USD per barrel.</p></details>
+<details><summary>OFAC</summary><p><strong>ES:</strong> Office of Foreign Assets Control (Tesoro EE.UU.). Administra sanciones y emite General Licenses (GLs) que autorizan ciertas transacciones.<br><strong>EN:</strong> U.S. Treasury Office of Foreign Assets Control. Administers sanctions and issues General Licenses authorizing specific transactions.</p></details>
+<details><summary>BCV</summary><p><strong>ES:</strong> Banco Central de Venezuela. Publica la tasa oficial de cambio y conduce política monetaria/cambiaria.<br><strong>EN:</strong> Central Bank of Venezuela. Publishes the official exchange rate and conducts monetary/FX policy.</p></details>
+<details><summary>Stablecoin</summary><p><strong>ES:</strong> Criptomoneda diseñada para mantener valor estable (generalmente 1:1 con USD), ej. USDT, USDC. Ampliamente usada en Venezuela como paralelo.<br><strong>EN:</strong> Cryptocurrency designed to maintain stable value (usually 1:1 with USD), e.g. USDT, USDC. Widely used in Venezuela as a parallel dollar.</p></details>
+<details><summary>Layer 1</summary><p><strong>ES:</strong> Blockchain base (capa 1) con su propia red y consenso, ej. Bitcoin, Ethereum, Solana.<br><strong>EN:</strong> Base-layer blockchain with its own network and consensus, e.g. Bitcoin, Ethereum, Solana.</p></details>
+<details><summary>DeFi</summary><p><strong>ES:</strong> Finanzas Descentralizadas. Protocolos sobre blockchain que ofrecen servicios financieros sin intermediarios tradicionales.<br><strong>EN:</strong> Decentralized Finance. Blockchain protocols offering financial services without traditional intermediaries.</p></details>
+<details><summary>ROA (Return on Assets)</summary><p><strong>ES:</strong> Rentabilidad sobre activos. Mide la eficiencia con que la empresa genera utilidades a partir de sus activos totales.<br><strong>EN:</strong> Return on Assets. Measures how efficiently a company generates profit from its total assets.</p></details>
+<details><summary>Debt/Equity (Deuda/Patrimonio)</summary><p><strong>ES:</strong> Ratio de apalancamiento: deuda total dividida entre patrimonio. Indica el nivel de financiamiento con deuda.<br><strong>EN:</strong> Leverage ratio: total debt divided by equity. Indicates the degree of debt financing.</p></details>
+</div>
+
+<div class="footer">
+<strong>Informe generado para SAGI-F | Analista Senior de Riesgo Geopolítico y Economía | 01 de enero de 2027 AST</strong><br>
+Datos aproximados al corte 06:30 AST; verificar fuentes primarias para decisiones operativas. Gráficos: Chart.js.
+</div>
+
+<script>
+function openTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+  else {
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
+    });
+  }
+}
+
+Chart.defaults.color = '#c0c0c0';
+Chart.defaults.borderColor = '#2a3a50';
+
+new Chart(document.getElementById('oilChart'), {
+  type: 'line',
+  data: {
+    labels: ['25 Dic', '28 Dic', '29 Dic', '30 Dic', '31 Dic', '01 Ene'],
+    datasets: [
+      { label: 'WTI', data: [80.93, 81.06, 80.91, 78.11, 79.19, 80.64], borderColor: '#E3AD4B', backgroundColor: 'rgba(227,173,75,0.15)', tension: 0.3, fill: true, pointRadius: 4 },
+      { label: 'Brent', data: [90.59, 90.75, 91.25, 88.50, 87.41, 90.26], borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.1)', tension: 0.3, fill: true, pointRadius: 4 }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { labels: { color: '#E8E8E8' } } }, scales: { y: { ticks: { color: '#aaa' } }, x: { ticks: { color: '#aaa' } } } }
+});
+
+new Chart(document.getElementById('fxChart'), {
+  type: 'line',
+  data: {
+    labels: ['23 Dic', '28 Dic', '29 Dic', '30 Dic', '31 Dic', '01 Ene'],
+    datasets: [
+      { label: 'BCV', data: [948.97, 949.22, 950.05, 950.65, 950.65, 950.77], borderColor: '#E3AD4B', tension: 0.3, pointRadius: 4 },
+      { label: 'Paralelo', data: [1087, 1100, 1104, 1115, 1114, 1118.5], borderColor: '#f87171', tension: 0.3, pointRadius: 4 }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { labels: { color: '#E8E8E8' } } }, scales: { y: { ticks: { color: '#aaa' } }, x: { ticks: { color: '#aaa' } } } }
+});
+
+new Chart(document.getElementById('spreadChart'), {
+  type: 'bar',
+  data: {
+    labels: ['23', '28', '29', '30', '31', '01'],
+    datasets: [{ label: 'Spread %', data: [14.5, 15.9, 16.2, 17.3, 17.2, 17.6], backgroundColor: '#E3AD4B' }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#aaa' } }, x: { ticks: { color: '#aaa' } } } }
+});
+</script>
+</body>
+</html>
